@@ -45,284 +45,224 @@ export const AGENT = {
 
 export const PROPERTIES: Property[] = [
 
-  {
-    id: "1",
-    title: "Modern 3 Bedroom Apartment in Bole",
-    price: 18500000,
-    city: "Addis Ababa",
-    firstSpecificPlace: "Bole",
-    secondSpecificPlace: "Atlas",
-    meterSquare: "145 m²",
-    balconies: 2,
-    kitchen: 1,
-    beds: 3,
-    baths: 2,
 
-    type: "Apartment",
-    description:
-      "A spacious and modern three-bedroom apartment located in the heart of Bole. The property offers comfortable living spaces, natural lighting, and convenient access to restaurants, shopping centers, and major roads.",
-    features: [
-      "Fully Furnished",
-      "Modern Interior",
-      "City View",
-      "High Floor"
-    ],
-    amenities: [
-      "24/7 Security",
-      "Elevator",
-      "Parking",
-      "Backup Generator",
-      "Water Tank"
-    ],
-    images: [
-      "/images/properties/property-1-1.jpg",
-      "/images/properties/property-1-2.jpg",
-      "/images/properties/property-1-3.jpg"
-    ],
-    badge: "Hot Deal",
-    listingType: "buy"
-  },
   {
-    id: "2",
-    title: "Luxury Villa with Private Garden",
-    price: 45000000,
+    id: "prop-1",
+    title: "Sarbet -City Plus One BedRoom Apartment",
+    price: 9120000, // Calculated based on market rate of ~120,000 ETB/m²
     city: "Addis Ababa",
-    firstSpecificPlace: "CMC",
-    secondSpecificPlace: "Safari",
-    meterSquare: "320 m²",
-    balconies: 3,
-    kitchen: 2,
-    beds: 5,
-    baths: 4,
-
-    type: "Villa",
-    description:
-      "A luxurious five-bedroom villa designed for comfortable family living. The property includes spacious rooms, a private garden, multiple balconies, and secure parking.",
-    features: [
-      "Private Garden",
-      "Maid Room",
-      "Fireplace",
-      "Large Living Room"
-    ],
-    amenities: [
-      "Private Parking",
-      "Security",
-      "Water Tank",
-      "Backup Generator"
-    ],
-    images: [
-      "/images/properties/property-2-1.jpg",
-      "/images/properties/property-2-2.jpg"
-    ],
-    badge: "Exclusive",
-    listingType: "buy"
-  },
-  {
-    id: "3",
-    title: "Fully Furnished 2 Bedroom Apartment",
-    price: 85000,
-    city: "Addis Ababa",
-    firstSpecificPlace: "Kazanchis",
-    secondSpecificPlace: "Near UNECA",
-    meterSquare: "110 m²",
-    balconies: 1,
-    kitchen: 1,
-    beds: 2,
-    baths: 2,
-
-    type: "Apartment",
-    description:
-      "A fully furnished two-bedroom apartment available for rent in Kazanchis. Ideal for professionals or small families looking for a central location.",
-    features: [
-      "Fully Furnished",
-      "Equipped Kitchen",
-      "High-Speed Internet",
-      "Modern Furniture"
-    ],
-    amenities: [
-      "Elevator",
-      "24/7 Security",
-      "Parking",
-      "Backup Generator"
-    ],
-    images: [
-      "/images/properties/property-3-1.jpg",
-      "/images/properties/property-3-2.jpg"
-    ],
-    badge: "Just Listed",
-    listingType: "buy"
-  },
-  {
-    id: "4",
-    title: "Prime Commercial Office Space",
-    price: 180000,
-    city: "Addis Ababa",
-    firstSpecificPlace: "Bole",
-    secondSpecificPlace: "Edna Mall Area",
-    meterSquare: "250 m²",
-    balconies: 1,
-    kitchen: 1,
-    beds: 0,
-    baths: 3,
-
-    type: "Commercial",
-    description:
-      "A spacious commercial office located in one of Addis Ababa's busiest business districts. Suitable for technology companies, agencies, financial institutions, or corporate offices.",
-    features: [
-      "Open Workspace",
-      "Meeting Rooms",
-      "Reception Area",
-      "High-Speed Internet Ready"
-    ],
-    amenities: [
-      "Elevator",
-      "24/7 Security",
-      "Parking",
-      "Backup Generator",
-      "Reception Service"
-    ],
-    images: [
-      "/images/properties/property-4-1.jpg",
-      "/images/properties/property-4-2.jpg"
-    ],
-    badge: null,
-    listingType: "buy"
-  },
-  {
-    id: "5",
-    title: "Newly Built 2 Bedroom Apartment",
-    price: 12000000,
-    city: "Addis Ababa",
-    firstSpecificPlace: "Jemo",
-    secondSpecificPlace: "Jemo Condominium Area",
-    meterSquare: "98 m²",
-    balconies: 1,
-    kitchen: 1,
-    beds: 2,
-    baths: 2,
-
-    type: "Apartment",
-    description:
-      "A newly built two-bedroom apartment offering a practical layout and modern finishes. Located in a growing residential area with easy access to shops and transportation.",
-    features: [
-      "New Construction",
-      "Modern Kitchen",
-      "Natural Light"
-    ],
-    amenities: [
-      "Parking",
-      "Security",
-      "Water Tank"
-    ],
-    images: [
-      "/images/properties/property-5-1.jpg",
-      "/images/properties/property-5-2.jpg"
-    ],
-    badge: "Just Listed",
-    listingType: "buy"
-  },
-  {
-    id: "6",
-    title: "Premium 4 Bedroom Family Villa",
-    price: 250000,
-    city: "Addis Ababa",
-    firstSpecificPlace: "Old Airport",
-    secondSpecificPlace: "Summit Area",
-    meterSquare: "280 m²",
-    balconies: 2,
-    kitchen: 2,
-    beds: 4,
-    baths: 4,
-
-    type: "Villa",
-    description:
-      "A premium family villa with generous living spaces, four bedrooms, multiple bathrooms, and a private outdoor area. Perfect for families seeking privacy and comfort.",
-    features: [
-      "Private Compound",
-      "Garden",
-      "Maid Room",
-      "Storage Room"
-    ],
-    amenities: [
-      "Private Parking",
-      "24/7 Security",
-      "Backup Generator",
-      "Water Tank"
-    ],
-    images: [
-      "/images/properties/property-6-1.jpg",
-      "/images/properties/property-6-2.jpg"
-    ],
-    badge: "Exclusive",
-    listingType: "buy"
-  },
-  {
-    id: "7",
-    title: "Residential Land for Sale",
-    price: 22000000,
-    city: "Addis Ababa",
-    firstSpecificPlace: "Ayat",
-    secondSpecificPlace: "Meri Area",
-    meterSquare: "500 m²",
-    balconies: 0,
-    kitchen: 0,
-    beds: 0,
-    baths: 0,
-
-    type: "Land",
-    description:
-      "A well-located residential plot suitable for building a private villa or residential development. The area is peaceful and has good road access.",
-    features: [
-      "Road Access",
-      "Residential Area",
-      "Ready for Development"
-    ],
-    amenities: [
-      "Water Access",
-      "Electricity Access",
-      "Road Access"
-    ],
-    images: [
-      "/images/properties/property-7-1.jpg",
-      "/images/properties/property-7-2.jpg"
-    ],
-    badge: null,
-    listingType: "buy"
-  },
-  {
-    id: "8",
-    title: "Modern Studio Apartment in Bole",
-    price: 45000,
-    city: "Addis Ababa",
-    firstSpecificPlace: "Bole",
-    secondSpecificPlace: "Japan Market",
-    meterSquare: "55 m²",
+    firstSpecificPlace: "Sarbet",
+    secondSpecificPlace: "Sarbet",
+    meterSquare: "76 m²",
     balconies: 1,
     kitchen: 1,
     beds: 1,
     baths: 1,
-
     type: "Apartment",
-    description:
-      "A modern and affordable studio apartment in a convenient Bole location. Ideal for a single professional or student looking for easy access to the city.",
-    features: [
-      "Fully Furnished",
-      "Modern Design",
-      "Compact Layout"
-    ],
-    amenities: [
-      "Security",
-      "Elevator",
-      "Backup Generator",
-      "Water Tank"
-    ],
+    description: "Modern 1-bedroom apartments with a spacious 76 m² layout, designed for comfortable and practical urban living.",
+    features: ["Balcony", "24/7 Security", "Elevator Access", "Dedicated Parking"],
+    amenities: ["Generator Backup", "Water Tank Storage", "CCTV Surveillance", "Fire Safety System"],
     images: [
-      "/images/properties/property-8-1.jpg",
-      "/images/properties/property-8-2.jpg"
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b1.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b2.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b3.jpg"
     ],
     badge: "Hot Deal",
     listingType: "buy"
+  },
+  {
+    id: "prop-2",
+    title: "Sarbet -City Plus Two BedRoom Apartment",
+    price: 12000000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Sarbet",
+    secondSpecificPlace: "Sarbet",
+    meterSquare: "100 m²",
+    balconies: 1,
+    kitchen: 1,
+    beds: 2,
+    baths: 2,
+    type: "Apartment",
+    description: "Modern 2-bedroom apartments with unit sizes ranging from 99–100 m², designed for comfortable family living.",
+    features: ["Master Bedroom Suite", "Modern Kitchen Units", "Balcony View", "Dedicated Parking"],
+    amenities: ["Generator Backup", "Water Tank Storage", "EV Charging Station", "Green Terrace"],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b1.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b2.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b3.jpg"
+    ],
+    badge: "Just Listed",
+    listingType: "buy"
+  },
+  {
+    id: "prop-3",
+    title: "Sarbet -City Plus Three BedRoom Apartment",
+    price: 18120000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Sarbet",
+    secondSpecificPlace: "Sarbet",
+    meterSquare: "151 m²",
+    balconies: 2,
+    kitchen: 1,
+    beds: 3,
+    baths: 2,
+    type: "Apartment",
+    description: "Spacious 3-bedroom apartments with unit size options ranging from 136–151 m², including 2 bathrooms and private parking.",
+    features: ["En-suite Master Bedroom", "Double Balconies", "Spacious Living Area", "Private Parking"],
+    amenities: ["24/7 Security", "Generator Backup", "Water Underground Reserve", "Elevator"],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b1.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b2.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b3.jpg"
+    ],
+    badge: "Exclusive",
+    listingType: "buy"
+  },
+  {
+    id: "prop-4",
+    title: "Sarbet -Blue Point Three BedRoom Apartment",
+    price: 17400000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Sarbet",
+    secondSpecificPlace: "Sarbet",
+    meterSquare: "145 m²",
+    balconies: 1,
+    kitchen: 1,
+    beds: 3,
+    baths: 2,
+    type: "Apartment",
+    description: "This three-bedroom apartment for sale in Ethiopia offers a spacious and thoughtfully designed residential space.",
+    features: ["Open Plan Living", "Master Suite", "Balcony Access", "Car Parking"],
+    amenities: ["CCTV Surveillance", "Underground Water Tank", "EV Charging", "Rooftop Terrace"],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b1.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b2.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b3.jpg"
+    ],
+    badge: null,
+    listingType: "buy"
+  },
+  {
+    id: "prop-5",
+    title: "Aware – Three BedRoom Apartment",
+    price: 16000000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Aware",
+    secondSpecificPlace: "Aware",
+    meterSquare: "145 m²",
+    balconies: 1,
+    kitchen: 1,
+    beds: 3,
+    baths: 2,
+    type: "Apartment",
+    description: "This three-bedroom apartment for sale in Ethiopia offers a spacious and thoughtfully designed floor plan in Aware.",
+    features: ["Spacious Living Room", "Modern Layout", "Master Bath", "Dedicated Parking"],
+    amenities: ["Generator", "Water Reservoir", "24/7 Security Guard", "Trash Chute"],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b1.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b2.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b3.jpg"
+    ],
+    badge: null,
+    listingType: "buy"
+  },
+  {
+    id: "prop-6",
+    title: "Aware – One BedRoom Apartment",
+    price: 9600000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Aware",
+    secondSpecificPlace: "Aware",
+    meterSquare: "80 m²",
+    balconies: 1,
+    kitchen: 1,
+    beds: 1,
+    baths: 1,
+    type: "Apartment",
+    description: "This one-bedroom apartment for sale in Ethiopia offers a thoughtfully designed living space ideal for individuals or couples.",
+    features: ["Compact Layout", "Natural Lighting", "Modern Kitchen Area"],
+    amenities: ["Elevator", "Water Tank Storage", "24/7 Gate Security"],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b1.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b2.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b3.jpg"
+    ],
+    badge: "Hot Deal",
+    listingType: "buy"
+  },
+  {
+    id: "prop-7",
+    title: "Gelan Shopping Center",
+    price: 35000000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Gelan",
+    secondSpecificPlace: "Gelan",
+    meterSquare: "300 m²",
+    balconies: 0,
+    kitchen: 0,
+    beds: 0,
+    baths: 2,
+    type: "Commercial",
+    description: "Located in Gelan, this G+7 commercial building offers modern and functional spaces tailored for businesses and retail stores.",
+    features: ["High Foot Traffic Location", "Glass Frontage", "Open Floor Plan", "Loading Bay"],
+    amenities: ["High-speed Elevators", "Commercial Power Supply", "Underground Parking", "Fire Sprinkler System"],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b1.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b2.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b3.jpg"
+    ],
+    badge: "Exclusive",
+    listingType: "buy"
+  },
+  {
+    id: "prop-8",
+    title: "LYCEE Seken- One BedRoom Apartment",
+    price: 10320000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Piyassa",
+    secondSpecificPlace: "Piyassa",
+    meterSquare: "86 m²",
+    balconies: 1,
+    kitchen: 1,
+    beds: 1,
+    baths: 1,
+    type: "Apartment",
+    description: "This one-bedroom apartment for sale in Ethiopia offers a thoughtfully designed and comfortable living area in Piyassa.",
+    features: ["City View", "Built-in Wardrobe", "Tiled Flooring"],
+    amenities: ["Elevator", "Backup Generator", "Water Tank", "Security Guard"],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b1.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b2.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b3.jpg"
+    ],
+    badge: null,
+    listingType: "buy"
+  },
+  {
+    id: "prop-9",
+    title: "LYCEE Seken- Two BedRoom Apartment",
+    price: 11000000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Piyassa",
+    secondSpecificPlace: "Piyassa",
+    meterSquare: "86 m²",
+    balconies: 1,
+    kitchen: 1,
+    beds: 2,
+    baths: 1,
+    type: "Apartment",
+    description: "These two-bedroom apartments for sale in Ethiopia provide a well-designed and comfortable layout near Lycee Piyassa.",
+    features: ["Balcony Access", "Spacious Kitchen Space", "Master Bedroom"],
+    amenities: ["Backup Generator", "Underground Water Reservoir", "24/7 Security", "Parking Space"],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b1.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b2.jpg",
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/b3.jpg"
+    ],
+    badge: "Just Listed",
+    listingType: "buy"
   }
+
 ];
 
 export function getProperty(id: string): Property | undefined {

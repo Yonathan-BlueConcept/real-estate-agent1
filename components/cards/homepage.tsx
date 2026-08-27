@@ -69,9 +69,9 @@ export default function FeaturedPropertyCard({ property }: { property: Property 
                 </button>
 
 
-                {/* Price Badge (Bottom Left) */}
+                Price Badge (Bottom Left)
                 <div className="absolute bottom-3 left-3 bg-[#042F2C]/90 backdrop-blur-md text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-500/20">
-                    ${property.price.toLocaleString()}
+                    {property.price.toLocaleString()} <small>birr</small>
                 </div>
             </div>
 
