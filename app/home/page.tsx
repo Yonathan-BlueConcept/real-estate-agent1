@@ -13,7 +13,7 @@ import FilterModal, { FilterState, DEFAULT_FILTERS } from '@/components/filters/
 import AgentAppBar from '@/components/cards/advisorcard';
 import BottomNav from '@/components/layout/BottomNav';
 
-const CATEGORIES = ['All', 'Apartment', 'House', 'Villa', 'Duplex', 'Penthouse'];
+const CATEGORIES = ['All', 'Apartment', 'Shop'];
 
 function parseMinRooms(roomStr?: string): number {
     if (!roomStr || roomStr === 'Any') return 0;
