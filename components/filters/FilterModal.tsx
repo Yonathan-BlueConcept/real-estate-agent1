@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import {
   X,
   RotateCcw,
@@ -17,6 +17,7 @@ import {
 
 export interface FilterState {
   maxPrice: number;
+  minPrice: number;
   propertyType: string;
   beds: string;
   baths: string;
@@ -33,7 +34,6 @@ export interface FilterModalProps {
 }
 
 export const PROPERTY_TYPES = ['All', 'Apartment', 'Shop'] as const;
-// Clean room options without '+'
 export const ROOM_OPTIONS = ['Any', '1', '2', '3', '4'] as const;
 
 export const AMENITIES_LIST = [
@@ -45,7 +45,6 @@ export const AMENITIES_LIST = [
   { id: 'air_conditioning', label: 'Air Conditioning', icon: Wind },
 ] as const;
 
-// Explicit, distinct price thresholds
 export const PRICE_PRESETS = [
   { label: 'All Prices', value: Number.MAX_SAFE_INTEGER, min: 0 },
   { label: 'Under 5M ETB', value: 5000000, min: 0 },
@@ -57,6 +56,7 @@ export const PRICE_PRESETS = [
 
 export const DEFAULT_FILTERS: FilterState = {
   maxPrice: Number.MAX_SAFE_INTEGER,
+  minPrice: 0,
   propertyType: 'All',
   beds: 'Any',
   baths: 'Any',
@@ -72,13 +72,12 @@ export const FilterModal: React.FC<FilterModalProps> = ({
   resultsPath = '/home',
 }) => {
   const router = useRouter();
+  const pathname = usePathname();
 
   const [filters, setFilters] = useState<FilterState>({
     ...DEFAULT_FILTERS,
     ...initialFilters,
   });
-
-  const [selectedMinPrice, setSelectedMinPrice] = useState<number>(0);
 
   useEffect(() => {
     if (isOpen && initialFilters) {
@@ -112,7 +111,6 @@ export const FilterModal: React.FC<FilterModalProps> = ({
 
   const handleReset = () => {
     setFilters(DEFAULT_FILTERS);
-    setSelectedMinPrice(0);
   };
 
   const toggleAmenity = (id: string) => {
@@ -132,7 +130,9 @@ export const FilterModal: React.FC<FilterModalProps> = ({
       onApplyFilters(filters);
     }
     onClose();
-    router.push(resultsPath);
+    if (pathname !== resultsPath) {
+      router.push(resultsPath);
+    }
   };
 
   return (
@@ -193,19 +193,18 @@ export const FilterModal: React.FC<FilterModalProps> = ({
             <div className="grid grid-cols-2 gap-2">
               {PRICE_PRESETS.map((preset) => {
                 const isActive =
-                  filters.maxPrice === preset.value && selectedMinPrice === preset.min;
+                  filters.maxPrice === preset.value && filters.minPrice === preset.min;
 
                 return (
                   <button
                     key={preset.label}
                     type="button"
                     onClick={() => {
-                      setFilters({ ...filters, maxPrice: preset.value });
-                      setSelectedMinPrice(preset.min);
+                      setFilters({ ...filters, maxPrice: preset.value, minPrice: preset.min });
                     }}
                     className={`py-2.5 px-3 rounded-xl text-xs font-bold border text-center transition-all active:scale-95 ${isActive
-                        ? 'bg-[#042F2C] text-white border-[#042F2C] shadow-xs'
-                        : 'bg-[#F3F7F4] text-slate-700 border-slate-200/80 hover:bg-slate-100'
+                      ? 'bg-[#042F2C] text-white border-[#042F2C] shadow-xs'
+                      : 'bg-[#F3F7F4] text-slate-700 border-slate-200/80 hover:bg-slate-100'
                       }`}
                   >
                     {preset.label}
@@ -227,8 +226,8 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                     type="button"
                     onClick={() => setFilters({ ...filters, propertyType: type })}
                     className={`py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border text-center active:scale-95 ${isActive
-                        ? 'bg-[#042F2C] text-white border-[#042F2C] shadow-md shadow-emerald-950/20'
-                        : 'bg-white text-slate-600 border-slate-200/80 hover:bg-slate-50'
+                      ? 'bg-[#042F2C] text-white border-[#042F2C] shadow-md shadow-emerald-950/20'
+                      : 'bg-white text-slate-600 border-slate-200/80 hover:bg-slate-50'
                       }`}
                   >
                     {type}
@@ -238,7 +237,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
             </div>
           </section>
 
-          {/* Bedrooms & Bathrooms (Cleaned to Any, 1, 2, 3, 4) */}
+          {/* Bedrooms & Bathrooms */}
           <section className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
             <div>
               <div className="flex items-center justify-between mb-2">
@@ -254,8 +253,8 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                       type="button"
                       onClick={() => setFilters({ ...filters, beds: option })}
                       className={`py-2 rounded-xl text-xs font-bold transition-all border active:scale-95 ${isActive
-                          ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                          : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
+                        ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                        : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
                         }`}
                     >
                       {option}
@@ -281,8 +280,8 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                       type="button"
                       onClick={() => setFilters({ ...filters, baths: option })}
                       className={`py-2 rounded-xl text-xs font-bold transition-all border active:scale-95 ${isActive
-                          ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                          : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
+                        ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                        : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
                         }`}
                     >
                       {option}
@@ -314,14 +313,14 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                     type="button"
                     onClick={() => toggleAmenity(item.id)}
                     className={`flex items-center gap-2.5 p-3 rounded-2xl border text-left transition-all duration-200 active:scale-98 ${isSelected
-                        ? 'bg-[#EBF3ED] border-emerald-800/40 text-emerald-950 shadow-xs'
-                        : 'bg-white border-slate-200/80 text-slate-700 hover:bg-slate-50'
+                      ? 'bg-[#EBF3ED] border-emerald-800/40 text-emerald-950 shadow-xs'
+                      : 'bg-white border-slate-200/80 text-slate-700 hover:bg-slate-50'
                       }`}
                   >
                     <div
                       className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-colors ${isSelected
-                          ? 'bg-[#042F2C] text-white'
-                          : 'bg-slate-100 text-slate-500'
+                        ? 'bg-[#042F2C] text-white'
+                        : 'bg-slate-100 text-slate-500'
                         }`}
                     >
                       <IconComponent className="w-3.5 h-3.5" />
