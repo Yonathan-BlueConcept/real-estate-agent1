@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useId } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   X,
@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 
 export interface FilterState {
-  minPrice: number;
   maxPrice: number;
   propertyType: string;
   beds: string;
@@ -33,7 +32,7 @@ export interface FilterModalProps {
   resultsPath?: string;
 }
 
-export const PROPERTY_TYPES = ['All', 'Apartment', 'Shop', 'Villa', 'Condo'] as const;
+export const PROPERTY_TYPES = ['All', 'Apartment', 'Shop'] as const;
 export const ROOM_OPTIONS = ['Any', '1+', '2+', '3+', '4+'] as const;
 
 export const AMENITIES_LIST = [
@@ -45,28 +44,22 @@ export const AMENITIES_LIST = [
   { id: 'air_conditioning', label: 'Air Conditioning', icon: Wind },
 ] as const;
 
-// Realistic Ethiopian Birr Default Real Estate Range
+export const PRICE_PRESETS = [
+  { label: 'All Prices', value: 100000000 },
+  { label: 'Under 5M ETB', value: 5000000 },
+  { label: 'Under 10M ETB', value: 10000000 },
+  { label: 'Under 25M ETB', value: 25000000 },
+  { label: 'Under 50M ETB', value: 50000000 },
+  { label: '50M+ ETB', value: 100000000 },
+];
+
 export const DEFAULT_FILTERS: FilterState = {
-  minPrice: 5000000, // 5 Million ETB
-  maxPrice: 50000000, // 50 Million ETB
+  maxPrice: 100000000,
   propertyType: 'All',
   beds: 'Any',
   baths: 'Any',
   amenities: [],
 };
-
-const MIN_LIMIT = 1000000; // 1M ETB
-const MAX_LIMIT = 100000000; // 100M ETB
-
-// Preset Price Options for Easy One-Tap Selection
-const PRICE_PRESETS = [
-  { label: 'Min', value: 1000000 },
-  { label: '5M ETB', value: 5000000 },
-  { label: '10M ETB', value: 10000000 },
-  { label: '25M ETB', value: 25000000 },
-  { label: '50M ETB', value: 50000000 },
-  { label: '100M+ ETB', value: 100000000 },
-];
 
 export const FilterModal: React.FC<FilterModalProps> = ({
   isOpen,
@@ -77,8 +70,6 @@ export const FilterModal: React.FC<FilterModalProps> = ({
   resultsPath = '/home',
 }) => {
   const router = useRouter();
-  const minPriceId = useId();
-  const maxPriceId = useId();
 
   const [filters, setFilters] = useState<FilterState>({
     ...DEFAULT_FILTERS,
@@ -131,21 +122,11 @@ export const FilterModal: React.FC<FilterModalProps> = ({
     });
   };
 
-  // Format Ethiopian Birr labels cleanly
-  const formatPriceLabel = (val: number) => {
-    if (val >= 1000000) {
-      const formatted = (val / 1000000).toFixed(val % 1000000 === 0 ? 0 : 1);
-      return `${formatted}M ETB`;
-    }
-    return `${(val / 1000).toFixed(0)}k ETB`;
-  };
-
   const handleApplyAndRedirect = () => {
     if (onApplyFilters) {
       onApplyFilters(filters);
     }
     onClose();
-    // Redirect user to properties result page with active params
     router.push(resultsPath);
   };
 
@@ -164,12 +145,12 @@ export const FilterModal: React.FC<FilterModalProps> = ({
 
       <div className="relative w-full max-w-md bg-[#F3F7F4] rounded-t-3xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden border-t border-slate-200/80 transform transition-transform duration-300 ease-out animate-in slide-in-from-bottom">
 
-        {/* Top Handle Bar */}
+        {/* Top Drag Bar */}
         <div className="w-full pt-3 pb-1 flex justify-center items-center cursor-grab active:cursor-grabbing">
           <div className="w-12 h-1.5 bg-slate-300/80 rounded-full" />
         </div>
 
-        {/* Header */}
+        {/* Modal Header */}
         <header className="px-5 py-3 bg-[#F3F7F4] flex items-center justify-between border-b border-slate-200/60 sticky top-0 z-10">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="w-4 h-4 text-[#042F2C]" />
@@ -198,84 +179,36 @@ export const FilterModal: React.FC<FilterModalProps> = ({
           </div>
         </header>
 
-        {/* Body */}
+        {/* Content Body */}
         <div className="px-5 py-4 overflow-y-auto space-y-6 flex-1">
 
-          {/* Price Range Section with Ethiopian Birr (ETB) */}
-          <section className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">Price Range (ETB)</span>
-              <span className="text-xs font-extrabold text-[#042F2C] bg-[#EBF3ED] px-2.5 py-1 rounded-full border border-emerald-800/10">
-                {formatPriceLabel(filters.minPrice)} – {filters.maxPrice >= MAX_LIMIT ? '100M+ ETB' : formatPriceLabel(filters.maxPrice)}
-              </span>
-            </div>
-
-            {/* Intuitive Price Inputs */}
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label htmlFor={minPriceId} className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">
-                  Min Price (ETB)
-                </label>
-                <input
-                  id={minPriceId}
-                  type="number"
-                  step="500000"
-                  min={MIN_LIMIT}
-                  max={filters.maxPrice - 500000}
-                  value={filters.minPrice}
-                  onChange={(e) => {
-                    const val = Math.max(MIN_LIMIT, Math.min(Number(e.target.value), filters.maxPrice - 500000));
-                    setFilters({ ...filters, minPrice: val });
-                  }}
-                  className="w-full bg-[#F3F7F4] border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-800/20"
-                />
-              </div>
-
-              <div>
-                <label htmlFor={maxPriceId} className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">
-                  Max Price (ETB)
-                </label>
-                <input
-                  id={maxPriceId}
-                  type="number"
-                  step="1000000"
-                  min={filters.minPrice + 500000}
-                  max={MAX_LIMIT}
-                  value={filters.maxPrice}
-                  onChange={(e) => {
-                    const val = Math.min(MAX_LIMIT, Math.max(Number(e.target.value), filters.minPrice + 500000));
-                    setFilters({ ...filters, maxPrice: val });
-                  }}
-                  className="w-full bg-[#F3F7F4] border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-800/20"
-                />
-              </div>
-            </div>
-
-            {/* Preset Quick Select Buttons */}
-            <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Quick Presets</span>
-              <div className="flex flex-wrap gap-1.5">
-                {PRICE_PRESETS.slice(1).map((preset) => (
+          {/* Price Range Presets */}
+          <section className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-2.5">
+            <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block">Price Range (ETB)</span>
+            <div className="grid grid-cols-2 gap-2">
+              {PRICE_PRESETS.map((preset) => {
+                const isActive = filters.maxPrice === preset.value;
+                return (
                   <button
                     key={preset.value}
                     type="button"
                     onClick={() => setFilters({ ...filters, maxPrice: preset.value })}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all ${filters.maxPrice === preset.value
-                        ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                        : 'bg-[#F3F7F4] text-slate-600 border-slate-200 hover:bg-slate-100'
+                    className={`py-2.5 px-3 rounded-xl text-xs font-bold border text-center transition-all active:scale-95 ${isActive
+                        ? 'bg-[#042F2C] text-white border-[#042F2C] shadow-xs'
+                        : 'bg-[#F3F7F4] text-slate-700 border-slate-200/80 hover:bg-slate-100'
                       }`}
                   >
-                    Under {preset.label}
+                    {preset.label}
                   </button>
-                ))}
-              </div>
+                );
+              })}
             </div>
           </section>
 
-          {/* Property Type */}
+          {/* Property Type (All, Apartment, Shop) */}
           <section className="space-y-2.5">
             <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block">Property Type</span>
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-0.5">
+            <div className="grid grid-cols-3 gap-2">
               {PROPERTY_TYPES.map((type) => {
                 const isActive = filters.propertyType === type;
                 return (
@@ -283,7 +216,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                     key={type}
                     type="button"
                     onClick={() => setFilters({ ...filters, propertyType: type })}
-                    className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 border active:scale-95 ${isActive
+                    className={`py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border text-center active:scale-95 ${isActive
                         ? 'bg-[#042F2C] text-white border-[#042F2C] shadow-md shadow-emerald-950/20'
                         : 'bg-white text-slate-600 border-slate-200/80 hover:bg-slate-50'
                       }`}
@@ -393,7 +326,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
 
         </div>
 
-        {/* Footer Buttons with Navigation Redirect */}
+        {/* Sticky Bottom Actions */}
         <footer className="p-4 bg-white border-t border-slate-200/80 sticky bottom-0 z-20 flex items-center gap-3">
           <button
             type="button"
