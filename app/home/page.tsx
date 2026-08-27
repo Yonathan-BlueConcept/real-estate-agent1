@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -27,10 +28,9 @@ export const HomePage: React.FC = () => {
     const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
     const [appliedFilters, setAppliedFilters] = useState<FilterState>(DEFAULT_FILTERS);
 
-    // Compute active modal filter state
+    // Compute active modal filter state correctly matching FilterState
     const isFilterActive = useMemo(() => {
         return (
-            appliedFilters.minPrice > DEFAULT_FILTERS.minPrice ||
             appliedFilters.maxPrice < DEFAULT_FILTERS.maxPrice ||
             appliedFilters.propertyType !== 'All' ||
             appliedFilters.beds !== 'Any' ||
@@ -42,7 +42,7 @@ export const HomePage: React.FC = () => {
     // Filter listings based on Search Input, Category Pills, and Modal Filters
     const filteredProperties = useMemo(() => {
         return PROPERTIES.filter((property) => {
-            // 1. Text Search Filter (Updated for new location interface)
+            // 1. Text Search Filter
             if (searchQuery.trim()) {
                 const q = searchQuery.toLowerCase();
                 const matches =
@@ -58,24 +58,23 @@ export const HomePage: React.FC = () => {
             // 2. Home Page Category Pill Filter
             if (selectedCategory && selectedCategory !== 'All') {
                 const catLower = selectedCategory.toLowerCase();
-                const typeLower = property.type.toLowerCase();
-                const matchesCategory =
-                    typeLower.includes(catLower) ||
-                    (catLower === 'house' && (typeLower.includes('single family') || typeLower.includes('estate')));
+                const typeLower = property.type?.toLowerCase() || '';
+                const matchesCategory = typeLower.includes(catLower);
+
                 if (!matchesCategory) return false;
             }
 
-            // 3. Modal Price Filter
-            if (property.price < appliedFilters.minPrice) return false;
-            if (appliedFilters.maxPrice < 3000000 && property.price > appliedFilters.maxPrice) return false;
+            // 3. Modal Max Price Filter (ETB)
+            if (appliedFilters.maxPrice && property.price > appliedFilters.maxPrice) {
+                return false;
+            }
 
             // 4. Modal Property Type Filter
             if (appliedFilters.propertyType && appliedFilters.propertyType !== 'All') {
                 const modalTypeLower = appliedFilters.propertyType.toLowerCase();
-                const propTypeLower = property.type.toLowerCase();
-                const matchesModalType =
-                    propTypeLower.includes(modalTypeLower) ||
-                    (modalTypeLower === 'house' && (propTypeLower.includes('single family') || propTypeLower.includes('estate')));
+                const propTypeLower = property.type?.toLowerCase() || '';
+                const matchesModalType = propTypeLower.includes(modalTypeLower);
+
                 if (!matchesModalType) return false;
             }
 
@@ -96,6 +95,7 @@ export const HomePage: React.FC = () => {
                     const hasAmenity =
                         propAmenitiesLower.some((a) => a.includes(cleanId) || cleanId.includes(a)) ||
                         propFeaturesLower.some((f) => f.includes(cleanId) || cleanId.includes(f));
+
                     if (!hasAmenity) return false;
                 }
             }
@@ -143,8 +143,8 @@ export const HomePage: React.FC = () => {
                         onClick={() => setIsFilterOpen(true)}
                         aria-label="Filter Options"
                         className={`relative w-11 h-11 border rounded-2xl flex items-center justify-center transition-all shadow-sm shrink-0 active:scale-95 ${isFilterActive
-                            ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                            : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
+                                ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                                : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
                             }`}
                     >
                         <SlidersHorizontal className="w-5 h-5" />
@@ -175,8 +175,8 @@ export const HomePage: React.FC = () => {
                                 type="button"
                                 onClick={() => setSelectedCategory(cat)}
                                 className={`px-5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 ${isActive
-                                    ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
-                                    : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
+                                        ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
+                                        : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
                                     }`}
                             >
                                 {cat}
@@ -190,31 +190,37 @@ export const HomePage: React.FC = () => {
             {(isFilterActive || searchQuery) && (
                 <section className="px-5 mb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
                     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">Filters:</span>
+
                     {appliedFilters.propertyType !== 'All' && (
                         <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
                             Type: {appliedFilters.propertyType}
                         </span>
                     )}
-                    {(appliedFilters.minPrice > DEFAULT_FILTERS.minPrice || appliedFilters.maxPrice < DEFAULT_FILTERS.maxPrice) && (
+
+                    {appliedFilters.maxPrice < DEFAULT_FILTERS.maxPrice && (
                         <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
-                            ${(appliedFilters.minPrice / 1000).toFixed(0)}k - ${appliedFilters.maxPrice >= 3000000 ? '3M+' : `${(appliedFilters.maxPrice / 1000).toFixed(0)}k`}
+                            Under {(appliedFilters.maxPrice / 1000000).toFixed(0)}M ETB
                         </span>
                     )}
+
                     {appliedFilters.beds !== 'Any' && (
                         <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
                             {appliedFilters.beds} Beds
                         </span>
                     )}
+
                     {appliedFilters.baths !== 'Any' && (
                         <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
                             {appliedFilters.baths} Baths
                         </span>
                     )}
+
                     {appliedFilters.amenities.length > 0 && (
                         <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
                             {appliedFilters.amenities.length} Amenities
                         </span>
                     )}
+
                     <button
                         type="button"
                         onClick={handleResetAllFilters}
@@ -236,6 +242,7 @@ export const HomePage: React.FC = () => {
                     </div>
                     {(isFilterActive || searchQuery || selectedCategory !== 'All') && (
                         <button
+                            type="button"
                             onClick={handleResetAllFilters}
                             className="text-xs font-semibold text-emerald-800 hover:underline"
                         >
