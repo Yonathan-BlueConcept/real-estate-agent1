@@ -74,7 +74,7 @@ export const AboutPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F3F7F4] text-slate-800 pb-28 max-w-md mx-auto relative shadow-2xl rounded-3xl overflow-hidden border border-slate-200/60 font-sans">
+    <div className="min-h-screen bg-[#F3F7F4] text-slate-800 pb-28 max-w-md mx-auto relative shadow-2xl overflow-hidden border border-slate-200/60 font-sans">
 
       {/* 1. Large Agent Hero Portrait & Floating Overlays */}
       <div className="relative h-96 w-full bg-slate-900">
@@ -110,9 +110,8 @@ export const AboutPage: React.FC = () => {
               type="button"
               onClick={() => setIsSaved(!isSaved)}
               aria-label="Save agent"
-              className={`w-10 h-10 rounded-full backdrop-blur-md flex items-center justify-center transition-colors shadow-sm active:scale-95 ${
-                isSaved ? 'bg-red-500 text-white' : 'bg-white/80 text-slate-800 hover:bg-white'
-              }`}
+              className={`w-10 h-10 rounded-full backdrop-blur-md flex items-center justify-center transition-colors shadow-sm active:scale-95 ${isSaved ? 'bg-red-500 text-white' : 'bg-white/80 text-slate-800 hover:bg-white'
+                }`}
             >
               <Heart className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
             </button>

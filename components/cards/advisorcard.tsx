@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 export default function AgentAppBar() {
     const router = useRouter();
     return (
-        <header className="sticky top-0 z-50 px-4 py-3 bg-[#042F2C]/95 backdrop-blur-md border-b border-emerald-900/40 shadow-lg">
+        <header className="sticky top-0 z-50 px-4 py-3 bg-[#042F2C]/95 backdrop-blur-md border-b border-emerald-900/40 shadow-lg rounded-b-lg">
             <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
                 {/* Agent Profile & Info */}
                 <div

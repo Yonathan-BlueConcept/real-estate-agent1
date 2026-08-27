@@ -118,7 +118,7 @@ export const HomePage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#F3F7F4] text-slate-800 pb-24 max-w-md mx-auto relative shadow-2xl rounded-3xl overflow-hidden border border-slate-200/60 font-sans">
+        <div className="min-h-screen bg-[#F3F7F4] text-slate-800 pb-24 max-w-md mx-auto relative shadow-2xl  overflow-hidden border border-slate-200/60 font-sans">
 
             <AgentAppBar />
             {/* 2. Search Input & Filter Button */}

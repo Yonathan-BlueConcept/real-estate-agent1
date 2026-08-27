@@ -5,6 +5,7 @@ import { Heart } from 'lucide-react';
 import PropertyCard from '@/components/property/PropertyCard';
 import { useAppStore } from '@/store/useAppStore';
 import { PROPERTIES } from '@/lib/data';
+import AgentAppBar from '@/components/cards/advisorcard';
 
 export default function SavedPage() {
   const router = useRouter();
@@ -14,7 +15,8 @@ export default function SavedPage() {
 
   return (
     <div className="min-h-screen pt-6">
-      <div className="px-5">
+      <AgentAppBar />
+      <div className="px-5 py-5">
         <h1 className="text-2xl font-bold">Saved</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {saved.length} {saved.length === 1 ? 'property' : 'properties'} saved

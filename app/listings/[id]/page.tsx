@@ -29,6 +29,7 @@ import BookingModal from '@/components/booking/BookingModal';
 import { useTelegram } from '@/hooks/useTelegram';
 import { getProperty, AGENT } from '@/lib/data';
 import { formatPrice } from '@/components/property/PropertyCard';
+import AgentAppBar from '@/components/cards/advisorcard';
 
 const NEARBY_ICONS: Record<string, typeof School> = {
   school: School,
@@ -74,8 +75,9 @@ export default function PropertyDetail({
 
   return (
     <div className="min-h-screen pb-24">
+      <AgentAppBar />
       {/* Media Header */}
-      <div className="relative h-72 w-full overflow-hidden">
+      <div className="relative h-72 w-full overflow-hidden my-5">
         <AnimatePresence initial={false}>
           <motion.img
             key={imgIdx}
