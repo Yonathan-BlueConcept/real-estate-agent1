@@ -1,376 +1,228 @@
-"use client";
-import React, { useState, useMemo } from 'react';
+'use client';
+
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import {
-  Search,
-  SlidersHorizontal,
-  Bell,
-  X,
-  FilterX,
-  ShieldCheck,
-  Star,
-  Phone,
-  ChevronRight,
-} from 'lucide-react';
-import NavBar from '@/components/nav/navbar';
-import FeaturedPropertyCard from '@/components/cards/homepage';
-import { Property } from '@/lib/types';
-import { PROPERTIES, AGENT } from '@/lib/data';
-import FilterModal, { FilterState, DEFAULT_FILTERS } from '@/components/filters/FilterModal';
-import SplashScreen from '@/components/splash/SplashScreen';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ShieldCheck, Star, Sparkles, Building2, ArrowRight } from 'lucide-react';
+import { AGENT } from '@/lib/data';
 
-const CATEGORIES = ['All', 'Apartment', 'House', 'Villa', 'Duplex', 'Penthouse'];
-
-function parseMinRooms(roomStr?: string): number {
-  if (!roomStr || roomStr === 'Any') return 0;
-  return parseInt(roomStr.replace('+', ''), 10) || 0;
+export interface SplashScreenProps {
+  onFinish?: () => void;
+  durationMs?: number;
 }
 
-export const HomePage: React.FC = () => {
+export const SplashScreen: React.FC<SplashScreenProps> = ({
+  onFinish,
+  durationMs = 2800,
+}) => {
+  const [isVisible, setIsVisible] = useState(true);
   const router = useRouter();
-  const [showSplash, setShowSplash] = useState<boolean>(true);
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
-  const [appliedFilters, setAppliedFilters] = useState<FilterState>(DEFAULT_FILTERS);
 
-  // Compute active modal filter count (filters modified from default)
-  const isFilterActive = useMemo(() => {
-    return (
-      appliedFilters.minPrice > DEFAULT_FILTERS.minPrice ||
-      appliedFilters.maxPrice < DEFAULT_FILTERS.maxPrice ||
-      appliedFilters.propertyType !== 'All' ||
-      appliedFilters.beds !== 'Any' ||
-      appliedFilters.baths !== 'Any' ||
-      appliedFilters.amenities.length > 0
-    );
-  }, [appliedFilters]);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsVisible(false);
+    }, durationMs);
 
-  // Filter listings based on Search Input, Category Pills, and Modal Filters
-  const filteredProperties = useMemo(() => {
-    return PROPERTIES.filter((property) => {
-      // 1. Text Search Filter
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const matches =
-          property.title.toLowerCase().includes(q) ||
-          property.address.toLowerCase().includes(q) ||
-          property.city.toLowerCase().includes(q) ||
-          property.neighborhood.toLowerCase().includes(q) ||
-          property.type.toLowerCase().includes(q);
-        if (!matches) return false;
-      }
+    return () => clearTimeout(timer);
+  }, [durationMs]);
 
-      // 2. Home Page Category Pill Filter
-      if (selectedCategory && selectedCategory !== 'All') {
-        const catLower = selectedCategory.toLowerCase();
-        const typeLower = property.type.toLowerCase();
-        const matchesCategory =
-          typeLower.includes(catLower) ||
-          (catLower === 'house' && (typeLower.includes('single family') || typeLower.includes('estate')));
-        if (!matchesCategory) return false;
-      }
+  const handleDismiss = () => {
+    setIsVisible(false);
+  };
 
-      // 3. Modal Price Filter
-      if (property.price < appliedFilters.minPrice) return false;
-      if (appliedFilters.maxPrice < 3000000 && property.price > appliedFilters.maxPrice) return false;
-
-      // 4. Modal Property Type Filter
-      if (appliedFilters.propertyType && appliedFilters.propertyType !== 'All') {
-        const modalTypeLower = appliedFilters.propertyType.toLowerCase();
-        const propTypeLower = property.type.toLowerCase();
-        const matchesModalType =
-          propTypeLower.includes(modalTypeLower) ||
-          (modalTypeLower === 'house' && (propTypeLower.includes('single family') || propTypeLower.includes('estate')));
-        if (!matchesModalType) return false;
-      }
-
-      // 5. Beds & Baths Filter
-      const minBeds = parseMinRooms(appliedFilters.beds);
-      if (minBeds > 0 && property.beds < minBeds) return false;
-
-      const minBaths = parseMinRooms(appliedFilters.baths);
-      if (minBaths > 0 && property.baths < minBaths) return false;
-
-      // 6. Amenities Filter
-      if (appliedFilters.amenities && appliedFilters.amenities.length > 0) {
-        const propAmenitiesLower = (property.amenities || []).map((a) => a.toLowerCase().replace(/[\s_]+/g, ''));
-        const propFeaturesLower = (property.features || []).map((f) => f.toLowerCase().replace(/[\s_]+/g, ''));
-
-        for (const amenityId of appliedFilters.amenities) {
-          const cleanId = amenityId.toLowerCase().replace(/[\s_]+/g, '');
-          const hasAmenity =
-            propAmenitiesLower.some((a) => a.includes(cleanId) || cleanId.includes(a)) ||
-            propFeaturesLower.some((f) => f.includes(cleanId) || cleanId.includes(f));
-          if (!hasAmenity) return false;
-        }
-      }
-
-      return true;
-    });
-  }, [searchQuery, selectedCategory, appliedFilters]);
-
-  const handleResetAllFilters = () => {
-    setSearchQuery('');
-    setSelectedCategory('All');
-    setAppliedFilters(DEFAULT_FILTERS);
+  const handleExitComplete = () => {
+    if (onFinish) {
+      onFinish();
+    }
+    router.push('/home');
   };
 
   return (
-    <div className="min-h-screen bg-[#F3F7F4] text-slate-800 pb-24 max-w-md mx-auto relative shadow-2xl rounded-3xl overflow-hidden border border-slate-200/60 font-sans">
-
-      {/* Animated Flash / Splash Screen Intro */}
-      {showSplash && (
-        <SplashScreen onFinish={() => setShowSplash(false)} durationMs={2800} />
-      )}
-
-      {/* 1. Header: Featured Real Estate Agent Card */}
-      <header className="px-5 pt-6 pb-2">
-        <div className="relative bg-[#042F2C] text-white p-4 rounded-3xl shadow-xl overflow-hidden border border-emerald-900/40">
-          {/* Subtle background glow effect */}
-          <div className="absolute -right-8 -top-8 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
-
-          {/* Top Row: Tag & Notification */}
-          <div className="flex items-center justify-between mb-3">
-            <span className="inline-flex items-center gap-1 bg-emerald-800/60 text-emerald-200 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/20 uppercase tracking-wider">
-              <ShieldCheck className="w-3 h-3 text-emerald-400" />
-              Verified Advisor
-            </span>
-
-            <button
-              type="button"
-              aria-label="Notifications"
-              className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white backdrop-blur-xs transition-colors"
-            >
-              <Bell className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Middle Row: Agent Photo & Bio Details */}
-          <div
-            onClick={() => router.push('/about')}
-            className="flex items-center gap-3.5 cursor-pointer group"
-          >
-            {/* Agent Photo */}
-            <div className="relative shrink-0">
-              <img
-                src={AGENT.avatar}
-                alt={AGENT.name}
-                className="w-14 h-14 rounded-2xl object-cover ring-2 ring-emerald-400/40 shadow-md group-hover:scale-105 transition-transform"
-              />
-              <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-[#042F2C] rounded-full" />
-            </div>
-
-            {/* Agent Info */}
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5">
-                <h2 className="text-base font-bold text-white truncate group-hover:text-emerald-300 transition-colors">
-                  {AGENT.name}
-                </h2>
-                <ChevronRight className="w-4 h-4 text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-              </div>
-              <p className="text-xs text-emerald-200/90 font-medium truncate mb-1">
-                {AGENT.title}
-              </p>
-              
-              {/* Rating & Metric Pill */}
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-md border border-amber-400/20">
-                  <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                  4.9
-                </span>
-                <span className="text-[11px] text-emerald-100/70 font-semibold">
-                  100+ Happy Clients
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Action Strip */}
-          <div className="mt-3.5 pt-3 border-t border-emerald-900/60 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-emerald-200/80 font-medium truncate">
-              Need expert advice on a home?
-            </span>
-            <div className="flex items-center gap-2 shrink-0">
-              <a
-                href={`tel:${AGENT.phone}`}
-                className="inline-flex items-center gap-1 bg-white text-[#042F2C] hover:bg-emerald-100 text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-xs active:scale-95"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#042F2C]" />
-                <span>Call</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => router.push('/about')}
-                className="inline-flex items-center gap-0.5 bg-emerald-800/80 hover:bg-emerald-800 text-white text-xs font-semibold px-2.5 py-1.5 rounded-xl transition-all border border-emerald-500/20 active:scale-95"
-              >
-                <span>Profile</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* 2. Search Input & Filter Button */}
-      <section className="px-5 my-3">
-        <div className="flex items-center gap-2">
-          <div className="relative flex-1">
-            <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search property, location..."
-              className="w-full bg-white pl-11 pr-9 py-3 rounded-2xl text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-800/20 border border-slate-200/80 shadow-sm transition-all"
+    <AnimatePresence onExitComplete={handleExitComplete}>
+      {isVisible && (
+        <motion.div
+          key="splash-screen"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, scale: 1.05, filter: 'blur(8px)' }}
+          transition={{ duration: 0.5, ease: 'easeInOut' }}
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#042F2C] text-white max-w-md mx-auto overflow-hidden font-sans select-none"
+        >
+          {/* Ambient Glowing Background Elements */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <motion.div
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.15, 0.3, 0.15],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="absolute -top-20 -left-20 w-80 h-80 bg-emerald-500 rounded-full blur-3xl"
             />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search query"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+            <motion.div
+              animate={{
+                scale: [1, 1.3, 1],
+                opacity: [0.1, 0.25, 0.1],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 1,
+              }}
+              className="absolute -bottom-20 -right-20 w-96 h-96 bg-emerald-400 rounded-full blur-3xl"
+            />
           </div>
 
-          {/* Filter Button with Dynamic Active Badge */}
-          <button
-            type="button"
-            onClick={() => setIsFilterOpen(true)}
-            aria-label="Filter Options"
-            className={`relative w-11 h-11 border rounded-2xl flex items-center justify-center transition-all shadow-sm shrink-0 active:scale-95 ${
-              isFilterActive
-                ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
-            }`}
-          >
-            <SlidersHorizontal className="w-5 h-5" />
-            {isFilterActive && (
-              <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full" />
-            )}
-          </button>
-        </div>
-      </section>
-
-      {/* Filter Bottom Sheet Modal */}
-      <FilterModal
-        isOpen={isFilterOpen}
-        onClose={() => setIsFilterOpen(false)}
-        initialFilters={appliedFilters}
-        totalResultsCount={filteredProperties.length}
-        onApplyFilters={(filters) => setAppliedFilters(filters)}
-      />
-
-      {/* 3. Category Filter Pills */}
-      <section className="px-5 my-4">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-          {CATEGORIES.map((cat) => {
-            const isActive = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 ${
-                  isActive
-                    ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
-                    : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Active Filter Badges Bar */}
-      {(isFilterActive || searchQuery) && (
-        <section className="px-5 mb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">Filters:</span>
-          {appliedFilters.propertyType !== 'All' && (
-            <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
-              Type: {appliedFilters.propertyType}
-            </span>
-          )}
-          {(appliedFilters.minPrice > DEFAULT_FILTERS.minPrice || appliedFilters.maxPrice < DEFAULT_FILTERS.maxPrice) && (
-            <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
-              ${(appliedFilters.minPrice / 1000).toFixed(0)}k - ${appliedFilters.maxPrice >= 3000000 ? '3M+' : `${(appliedFilters.maxPrice / 1000).toFixed(0)}k`}
-            </span>
-          )}
-          {appliedFilters.beds !== 'Any' && (
-            <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
-              {appliedFilters.beds} Beds
-            </span>
-          )}
-          {appliedFilters.baths !== 'Any' && (
-            <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
-              {appliedFilters.baths} Baths
-            </span>
-          )}
-          {appliedFilters.amenities.length > 0 && (
-            <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
-              {appliedFilters.amenities.length} Amenities
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={handleResetAllFilters}
-            className="text-xs font-bold text-emerald-800 hover:text-emerald-950 underline underline-offset-2 shrink-0 ml-auto"
-          >
-            Clear All
-          </button>
-        </section>
-      )}
-
-      {/* 4. Filtered Listings Section */}
-      <section className="px-5 my-5 space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-baseline gap-2">
-            <h2 className="text-base font-bold text-slate-900">Properties</h2>
-            <span className="text-xs font-semibold text-slate-500">
-              ({filteredProperties.length} {filteredProperties.length === 1 ? 'found' : 'found'})
-            </span>
-          </div>
-          {(isFilterActive || searchQuery || selectedCategory !== 'All') && (
-            <button
-              onClick={handleResetAllFilters}
-              className="text-xs font-semibold text-emerald-800 hover:underline"
+          {/* Top Header: Brand Tag & Skip Action */}
+          <div className="relative z-10 p-6 flex items-center justify-between">
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.4 }}
+              className="flex items-center gap-1.5"
             >
-              Reset Filters
-            </button>
-          )}
-        </div>
+              <Building2 className="w-5 h-5 text-emerald-400" />
+              <span className="text-sm font-extrabold tracking-wider uppercase text-emerald-100">
+                Apex Estates
+              </span>
+            </motion.div>
 
-        {filteredProperties.length > 0 ? (
-          filteredProperties.map((property) => (
-            <FeaturedPropertyCard key={property.id} property={property} />
-          ))
-        ) : (
-          <div className="bg-white rounded-3xl p-8 border border-slate-200/80 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#EBF3ED] text-[#042F2C] flex items-center justify-center mx-auto">
-              <FilterX className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">No properties match your filter</h3>
-              <p className="text-xs text-slate-500 mt-1">Try broadening your search criteria or resetting filters.</p>
-            </div>
-            <button
+            <motion.button
               type="button"
-              onClick={handleResetAllFilters}
-              className="px-4 py-2 bg-[#042F2C] text-white text-xs font-bold rounded-xl shadow-xs hover:bg-emerald-950 transition-all"
+              onClick={handleDismiss}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.4 }}
+              className="text-xs font-semibold text-emerald-200/80 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-md border border-white/10 transition-all flex items-center gap-1 active:scale-95"
             >
-              Reset Filters
-            </button>
+              <span>Skip</span>
+              <ArrowRight className="w-3 h-3 text-emerald-400" />
+            </motion.button>
           </div>
-        )}
-      </section>
 
-      <NavBar />
-    </div>
+          {/* Main Hero Content: Agent Showcase */}
+          <div className="relative z-10 px-6 flex flex-col items-center text-center my-auto">
+            {/* Agent Photo Portrait with Animated Rings */}
+            <motion.div
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 18, delay: 0.3 }}
+              className="relative mb-6"
+            >
+              {/* Outer pulsing ring */}
+              <motion.div
+                animate={{
+                  scale: [1, 1.15, 1],
+                  opacity: [0.3, 0.7, 0.3],
+                }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                className="absolute -inset-3 rounded-full bg-emerald-400/20 blur-md"
+              />
+
+              {/* Agent Image */}
+              <div className="relative w-28 h-28 rounded-full overflow-hidden border-4 border-emerald-400/60 shadow-2xl">
+                <img
+                  src={AGENT.avatar}
+                  alt={AGENT.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Verified Shield Badge */}
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 400, delay: 0.6 }}
+                className="absolute bottom-0 right-0 bg-emerald-500 text-white p-1.5 rounded-full border-2 border-[#042F2C] shadow-lg"
+              >
+                <ShieldCheck className="w-4 h-4" />
+              </motion.div>
+            </motion.div>
+
+            {/* Badge Pill */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45, duration: 0.4 }}
+              className="inline-flex items-center gap-1.5 bg-emerald-800/60 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/20 uppercase tracking-wider mb-3 backdrop-blur-md"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <span>Premier Real Estate Advisor</span>
+            </motion.div>
+
+            {/* Agent Name */}
+            <motion.h1
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55, duration: 0.4 }}
+              className="text-2xl font-black text-white tracking-tight leading-tight mb-1"
+            >
+              {AGENT.name}
+            </motion.h1>
+
+            {/* Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.65, duration: 0.4 }}
+              className="text-xs text-emerald-200/90 max-w-xs font-medium leading-relaxed mb-6"
+            >
+              Guiding you to your luxury dream home with unmatched market expertise.
+            </motion.p>
+
+            {/* Metric Highlights Pill Cards */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.75, duration: 0.4 }}
+              className="grid grid-cols-3 gap-2 w-full max-w-xs"
+            >
+              <div className="bg-white/10 backdrop-blur-md p-2.5 rounded-2xl border border-white/10 text-center">
+                <div className="flex items-center justify-center gap-0.5 text-amber-300 text-xs font-bold mb-0.5">
+                  <Star className="w-3 h-3 fill-amber-300" />
+                  <span>4.9</span>
+                </div>
+                <span className="text-[10px] text-emerald-200/80 font-medium block">Rating</span>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-md p-2.5 rounded-2xl border border-white/10 text-center">
+                <span className="text-xs font-extrabold text-white block mb-0.5">100+</span>
+                <span className="text-[10px] text-emerald-200/80 font-medium block">Families</span>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-md p-2.5 rounded-2xl border border-white/10 text-center">
+                <span className="text-xs font-extrabold text-white block mb-0.5">$15M+</span>
+                <span className="text-[10px] text-emerald-200/80 font-medium block">Sold</span>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Bottom Progress Loading Indicator Bar */}
+          <div className="relative z-10 p-6 space-y-2">
+            <div className="w-full h-1.5 bg-emerald-950/80 rounded-full overflow-hidden border border-emerald-800/40">
+              <motion.div
+                initial={{ width: '0%' }}
+                animate={{ width: '100%' }}
+                transition={{ duration: durationMs / 1000, ease: 'linear' }}
+                className="h-full bg-gradient-to-r from-emerald-400 to-amber-300 rounded-full"
+              />
+            </div>
+            <p className="text-[10px] text-center text-emerald-300/70 font-semibold uppercase tracking-widest">
+              Loading Properties...
+            </p>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 
-export default HomePage;
+export default SplashScreen;

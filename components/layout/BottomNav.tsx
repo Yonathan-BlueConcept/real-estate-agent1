@@ -9,7 +9,7 @@ import { useTelegram } from '@/hooks/useTelegram';
 import { cn } from '@/lib/utils';
 
 const TABS = [
-  { id: 'explore', label: 'Explore', icon: Home, href: '/' },
+  { id: 'explore', label: 'Explore', icon: Home, href: '/home' },
   { id: 'saved', label: 'Saved', icon: Heart, href: '/saved' },
   { id: 'about', label: 'About', icon: Award, href: '/about' },
 ];
@@ -22,7 +22,7 @@ export default function BottomNav() {
 
   useEffect(() => {
     if (!webApp) return;
-    const onBack = () => router.push('/');
+    const onBack = () => router.push('/home');
     if (pathname !== '/') {
       webApp.BackButton.show();
       webApp.BackButton.onClick(onBack);

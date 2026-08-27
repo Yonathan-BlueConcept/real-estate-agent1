@@ -38,7 +38,7 @@ export default function SavedPage() {
           </button>
         </div>
       ) : (
-        <div className="mt-4 grid grid-cols-2 gap-3 px-5">
+        <div className="mt-4 flex flex-col gap-4 px-5">
           {saved.map((p) => (
             <PropertyCard key={p.id} property={p} onClick={() => router.push(`/listings/${p.id}`)} />
           ))}

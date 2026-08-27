@@ -121,9 +121,8 @@ export default function PropertyDetail({
               haptic('light');
               setImgIdx(i);
             }}
-            className={`h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-colors ${
-              i === imgIdx ? 'border-primary' : 'border-transparent'
-            }`}
+            className={`h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-colors ${i === imgIdx ? 'border-primary' : 'border-transparent'
+              }`}
           >
             <img src={img} alt="" className="h-full w-full object-cover" />
           </button>
@@ -217,69 +216,6 @@ export default function PropertyDetail({
             ))}
           </div>
         </div>
-
-        {/* Mortgage Estimator */}
-        <div className="mt-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold">Mortgage Estimator</h2>
-            <Button variant="ghost" size="sm" onClick={() => setShowMortgage((v) => !v)}>
-              {showMortgage ? 'Hide' : 'Show'}
-            </Button>
-          </div>
-          {showMortgage && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              className="mt-3"
-            >
-              <MortgageCalculator price={property.price} />
-            </motion.div>
-          )}
-          {!showMortgage && (
-            <div className="mt-2 rounded-xl bg-gradient-to-br from-primary to-primary/80 p-4 text-center text-primary-foreground">
-              <p className="text-xs opacity-80">Estimated from</p>
-              <p className="text-2xl font-bold">
-                {formatPrice(
-                  Math.round(
-                    (property.price * 0.8 * (0.065 / 12)) /
-                      (1 - Math.pow(1 + 0.065 / 12, -360))
-                  )
-                )}
-                <span className="text-base font-normal opacity-80">/mo</span>
-              </p>
-              <p className="mt-1 text-xs opacity-80">20% down · 6.5% · 30 yr</p>
-            </div>
-          )}
-        </div>
-
-        {/* Neighborhood Map */}
-        {property.nearby && (
-          <div className="mt-5">
-            <h2 className="mb-3 text-lg font-bold">What's Nearby</h2>
-            <div className="relative h-48 overflow-hidden rounded-2xl border bg-gradient-to-br from-blue-50 to-emerald-50 dark:from-slate-800 dark:to-slate-900">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex flex-col items-center">
-                  <MapPin className="h-8 w-8 text-primary" fill="currentColor" />
-                  <span className="mt-1 rounded-full bg-primary px-2 py-0.5 text-[10px] font-medium text-primary-foreground">
-                    {property.neighborhood}
-                  </span>
-                </div>
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 space-y-1.5 bg-background/90 p-3 backdrop-blur">
-                {property.nearby.map((n) => {
-                  const Icon = NEARBY_ICONS[n.type] ?? MapPin;
-                  return (
-                    <div key={n.name} className="flex items-center gap-2 text-xs">
-                      <Icon className="h-3.5 w-3.5 text-primary" />
-                      <span className="font-medium">{n.name}</span>
-                      <span className="ml-auto text-muted-foreground">{n.distance}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Sticky Action Bar */}
