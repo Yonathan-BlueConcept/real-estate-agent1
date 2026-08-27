@@ -202,8 +202,8 @@ export const HomePage: React.FC = () => {
                         onClick={() => setShowFilters(!showFilters)}
                         aria-label="Toggle Filter Options"
                         className={`relative px-3.5 h-11 border rounded-2xl flex items-center gap-1.5 text-xs font-bold transition-all shadow-xs shrink-0 active:scale-95 cursor-pointer ${showFilters || isFilterActive
-                                ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                                : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
+                            ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                            : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
                             }`}
                     >
                         <SlidersHorizontal className="w-4 h-4" />
@@ -255,8 +255,8 @@ export const HomePage: React.FC = () => {
                                                 setFilters({ ...filters, minPrice: preset.min, maxPrice: preset.max })
                                             }
                                             className={`py-2 px-2.5 rounded-xl text-xs font-semibold border text-center transition-all cursor-pointer ${isActive
-                                                    ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                                                    : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
+                                                ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                                                : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
                                                 }`}
                                         >
                                             {preset.label}
@@ -280,8 +280,8 @@ export const HomePage: React.FC = () => {
                                             type="button"
                                             onClick={() => setFilters({ ...filters, propertyType: type })}
                                             className={`py-2 rounded-xl text-xs font-semibold border text-center transition-all cursor-pointer ${isActive
-                                                    ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                                                    : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
+                                                ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                                                : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
                                                 }`}
                                         >
                                             {type}
@@ -306,8 +306,8 @@ export const HomePage: React.FC = () => {
                                                 type="button"
                                                 onClick={() => setFilters({ ...filters, beds: option })}
                                                 className={`py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${isActive
-                                                        ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                                                        : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
+                                                    ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                                                    : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
                                                     }`}
                                             >
                                                 {option}
@@ -330,8 +330,8 @@ export const HomePage: React.FC = () => {
                                                 type="button"
                                                 onClick={() => setFilters({ ...filters, baths: option })}
                                                 className={`py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${isActive
-                                                        ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                                                        : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
+                                                    ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                                                    : 'bg-[#F3F7F4] text-slate-700 border-slate-200/60 hover:bg-slate-100'
                                                     }`}
                                             >
                                                 {option}
@@ -342,7 +342,7 @@ export const HomePage: React.FC = () => {
                             </div>
                         </div>
 
-                        {/* Amenities */}
+                        {/* Amenities
                         <div className="space-y-2">
                             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                                 Amenities
@@ -368,7 +368,7 @@ export const HomePage: React.FC = () => {
                                     );
                                 })}
                             </div>
-                        </div>
+                        </div> */}
 
                         <button
                             type="button"
@@ -392,8 +392,8 @@ export const HomePage: React.FC = () => {
                                 type="button"
                                 onClick={() => setSelectedCategory(cat)}
                                 className={`px-5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 cursor-pointer ${isActive
-                                        ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
-                                        : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
+                                    ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
+                                    : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
                                     }`}
                             >
                                 {cat}
