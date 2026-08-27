@@ -7,49 +7,37 @@ import {
   Bed,
   Bath,
   Maximize,
-  Calendar,
   MapPin,
   Check,
   MessageCircle,
   CalendarCheck,
   ChevronLeft,
-  Box,
-  Car,
-  School,
-  Bus,
-  TreePine,
-  ShoppingBag,
-  Play,
+  Columns,
+  UtensilsCrossed,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import FavoriteButton from '@/components/property/FavoriteButton';
-import MortgageCalculator from '@/components/property/MortgageCalculator';
 import BookingModal from '@/components/booking/BookingModal';
 import { useTelegram } from '@/hooks/useTelegram';
 import { getProperty, AGENT } from '@/lib/data';
 import { formatPrice } from '@/components/property/PropertyCard';
 import AgentAppBar from '@/components/cards/advisorcard';
 
-const NEARBY_ICONS: Record<string, typeof School> = {
-  school: School,
-  transit: Bus,
-  park: TreePine,
-  shopping: ShoppingBag,
-};
-
 export default function PropertyDetail({
   params,
 }: {
   params: Promise<{ id: string }> | { id: string };
 }) {
-  const resolvedParams = typeof (params as any).then === 'function' ? use(params as Promise<{ id: string }>) : (params as { id: string });
+  const resolvedParams =
+    typeof (params as any).then === 'function'
+      ? use(params as Promise<{ id: string }>)
+      : (params as { id: string });
   const id = resolvedParams.id;
   const router = useRouter();
   const { haptic } = useTelegram();
   const [imgIdx, setImgIdx] = useState(0);
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [showMortgage, setShowMortgage] = useState(false);
 
   const property = getProperty(id);
 
@@ -62,12 +50,10 @@ export default function PropertyDetail({
     );
   }
 
-  const price = property.listingType === 'rent' ? property.rentPrice ?? 0 : property.price;
-
   const handleMessage = () => {
     haptic('light');
     const text = `Hi ${AGENT.name.split(' ')[0]}, I'm interested in "${property.title}" (${formatPrice(
-      price,
+      property.price,
       property.listingType
     )}). Could you share more details?`;
     window.open(`https://t.me/${AGENT.username}?text=${encodeURIComponent(text)}`, '_blank');
@@ -76,8 +62,9 @@ export default function PropertyDetail({
   return (
     <div className="min-h-screen pb-24">
       <AgentAppBar />
+
       {/* Media Header */}
-      <div className="relative h-72 w-full overflow-hidden my-5">
+      <div className="relative my-5 h-72 w-full overflow-hidden">
         <AnimatePresence initial={false}>
           <motion.img
             key={imgIdx}
@@ -101,12 +88,16 @@ export default function PropertyDetail({
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
+
         <FavoriteButton propertyId={property.id} className="absolute right-4 top-4" size={28} />
 
-        {property.virtualTourUrl && (
-          <button className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-slate-900 backdrop-blur">
-            <Play className="h-4 w-4 fill-current" /> 360° Tour
-          </button>
+        {/* Dynamic Badge Display */}
+        {property.badge && (
+          <div className="absolute bottom-4 left-4">
+            <Badge className="bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+              {property.badge}
+            </Badge>
+          </div>
         )}
 
         <div className="absolute bottom-4 right-4 rounded-full bg-black/50 px-3 py-1 text-xs text-white">
@@ -114,7 +105,7 @@ export default function PropertyDetail({
         </div>
       </div>
 
-      {/* Thumbnail strip */}
+      {/* Thumbnail Strip */}
       <div className="flex gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {property.images.map((img, i) => (
           <button
@@ -131,103 +122,101 @@ export default function PropertyDetail({
         ))}
       </div>
 
-      {/* Overview */}
+      {/* Overview Header */}
       <div className="px-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h1 className="text-xl font-bold leading-tight">{property.title}</h1>
             <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5" /> {property.address}, {property.city}
+              <MapPin className="h-3.5 w-3.5 shrink-0" />
+              {property.firstSpecificPlace}, {property.secondSpecificPlace}, {property.city}
             </p>
           </div>
           <span className="text-2xl font-bold text-primary">
-            {formatPrice(price, property.listingType)}
+            {formatPrice(property.price, property.listingType)}
           </span>
         </div>
 
-        {/* Key Specs */}
-        <div className="mt-4 grid grid-cols-4 gap-2">
+        {/* Key Specifications Grid */}
+        <div className="mt-4 grid grid-cols-5 gap-1.5">
           {[
             { icon: Bed, label: `${property.beds}`, sub: 'Beds' },
             { icon: Bath, label: `${property.baths}`, sub: 'Baths' },
-            { icon: Maximize, label: `${property.sqft.toLocaleString()}`, sub: 'ft²' },
-            { icon: Calendar, label: `${property.yearBuilt}`, sub: 'Built' },
+            { icon: Maximize, label: property.meterSquare, sub: 'm²' },
+            { icon: Columns, label: `${property.balconies}`, sub: 'Balcony' },
+            { icon: UtensilsCrossed, label: `${property.kitchen}`, sub: 'Kitchen' },
           ].map((s, i) => {
             const Icon = s.icon;
             return (
-              <div key={i} className="flex flex-col items-center rounded-xl border bg-card p-3">
-                <Icon className="h-5 w-5 text-primary" />
-                <span className="mt-1 text-sm font-bold">{s.label}</span>
+              <div key={i} className="flex flex-col items-center rounded-xl border bg-card p-2 text-center">
+                <Icon className="h-4 w-4 text-primary" />
+                <span className="mt-1 text-xs font-bold">{s.label}</span>
                 <span className="text-[10px] text-muted-foreground">{s.sub}</span>
               </div>
             );
           })}
         </div>
 
-        {/* Property Info Grid */}
+        {/* Structural Metadata */}
         <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border bg-card p-4 text-sm">
           <div>
-            <p className="text-muted-foreground">Type</p>
-            <p className="font-medium">{property.type}</p>
+            <p className="text-muted-foreground">Property Type</p>
+            <p className="font-medium capitalize">{property.type}</p>
           </div>
           <div>
-            <p className="text-muted-foreground">Neighborhood</p>
-            <p className="font-medium">{property.neighborhood}</p>
+            <p className="text-muted-foreground">Listing Intent</p>
+            <p className="font-medium capitalize">{property.listingType}</p>
           </div>
-          {property.lotSize && (
-            <div>
-              <p className="text-muted-foreground">Lot Size</p>
-              <p className="font-medium">{property.lotSize}</p>
-            </div>
-          )}
-          {property.hoaFee !== undefined && (
-            <div>
-              <p className="text-muted-foreground">HOA Fee</p>
-              <p className="font-medium">
-                {property.hoaFee === 0 ? 'None' : `$${property.hoaFee}/mo`}
-              </p>
-            </div>
-          )}
+          <div>
+            <p className="text-muted-foreground">Primary Location</p>
+            <p className="font-medium">{property.firstSpecificPlace}</p>
+          </div>
+          <div>
+            <p className="text-muted-foreground">Sub-District</p>
+            <p className="font-medium">{property.secondSpecificPlace}</p>
+          </div>
         </div>
 
         {/* Description */}
         <div className="mt-5">
-          <h2 className="mb-2 text-lg font-bold">About this home</h2>
+          <h2 className="mb-2 text-lg font-bold">About this property</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">{property.description}</p>
         </div>
 
-        {/* Features */}
-        <div className="mt-5">
-          <h2 className="mb-3 text-lg font-bold">Key Features</h2>
-          <div className="grid grid-cols-2 gap-2">
-            {property.features.map((f) => (
-              <div key={f} className="flex items-center gap-2 text-sm">
-                <Check className="h-4 w-4 shrink-0 text-emerald-500" />
-                <span>{f}</span>
-              </div>
-            ))}
+        {/* Features List */}
+        {property.features.length > 0 && (
+          <div className="mt-5">
+            <h2 className="mb-3 text-lg font-bold">Key Features</h2>
+            <div className="grid grid-cols-2 gap-2">
+              {property.features.map((f) => (
+                <div key={f} className="flex items-center gap-2 text-sm">
+                  <Check className="h-4 w-4 shrink-0 text-emerald-500" />
+                  <span>{f}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
-        {/* Amenities */}
-        <div className="mt-5">
-          <h2 className="mb-3 text-lg font-bold">Amenities</h2>
-          <div className="flex flex-wrap gap-2">
-            {property.amenities.map((a) => (
-              <Badge key={a} variant="secondary">{a}</Badge>
-            ))}
+        {/* Amenities List */}
+        {property.amenities.length > 0 && (
+          <div className="mt-5">
+            <h2 className="mb-3 text-lg font-bold">Amenities</h2>
+            <div className="flex flex-wrap gap-2">
+              {property.amenities.map((a) => (
+                <Badge key={a} variant="secondary">
+                  {a}
+                </Badge>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Sticky Action Bar */}
+      {/* Sticky Bottom Bar */}
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t bg-background/95 backdrop-blur-lg">
         <div className="mx-auto flex max-w-md items-center gap-3 px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
-          <Button
-            variant="outline"
-            className="flex-1"
-            onClick={handleMessage}
-          >
+          <Button variant="outline" className="flex-1" onClick={handleMessage}>
             <MessageCircle className="mr-1.5 h-4 w-4" /> Message
           </Button>
           <Button className="flex-1" onClick={() => setBookingOpen(true)}>
@@ -236,7 +225,11 @@ export default function PropertyDetail({
         </div>
       </div>
 
-      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} propertyId={property.id} />
+      <BookingModal
+        open={bookingOpen}
+        onClose={() => setBookingOpen(false)}
+        propertyId={property.id}
+      />
     </div>
   );
 }

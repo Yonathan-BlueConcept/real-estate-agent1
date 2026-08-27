@@ -4,20 +4,13 @@ import { useRouter } from 'next/navigation';
 import {
     Search,
     SlidersHorizontal,
-    Bell,
     X,
     FilterX,
-    ShieldCheck,
-    Star,
-    Phone,
-    ChevronRight,
 } from 'lucide-react';
 import NavBar from '@/components/nav/navbar';
 import FeaturedPropertyCard from '@/components/cards/homepage';
-import { Property } from '@/lib/types';
-import { PROPERTIES, AGENT } from '@/lib/data';
+import { PROPERTIES } from '@/lib/data';
 import FilterModal, { FilterState, DEFAULT_FILTERS } from '@/components/filters/FilterModal';
-import SplashScreen from '@/components/splash/SplashScreen';
 import AgentAppBar from '@/components/cards/advisorcard';
 
 const CATEGORIES = ['All', 'Apartment', 'House', 'Villa', 'Duplex', 'Penthouse'];
@@ -29,13 +22,12 @@ function parseMinRooms(roomStr?: string): number {
 
 export const HomePage: React.FC = () => {
     const router = useRouter();
-    const [showSplash, setShowSplash] = useState<boolean>(true);
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
     const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
     const [appliedFilters, setAppliedFilters] = useState<FilterState>(DEFAULT_FILTERS);
 
-    // Compute active modal filter count (filters modified from default)
+    // Compute active modal filter state
     const isFilterActive = useMemo(() => {
         return (
             appliedFilters.minPrice > DEFAULT_FILTERS.minPrice ||
@@ -50,15 +42,16 @@ export const HomePage: React.FC = () => {
     // Filter listings based on Search Input, Category Pills, and Modal Filters
     const filteredProperties = useMemo(() => {
         return PROPERTIES.filter((property) => {
-            // 1. Text Search Filter
+            // 1. Text Search Filter (Updated for new location interface)
             if (searchQuery.trim()) {
                 const q = searchQuery.toLowerCase();
                 const matches =
-                    property.title.toLowerCase().includes(q) ||
-                    property.address.toLowerCase().includes(q) ||
-                    property.city.toLowerCase().includes(q) ||
-                    property.neighborhood.toLowerCase().includes(q) ||
-                    property.type.toLowerCase().includes(q);
+                    property.title?.toLowerCase().includes(q) ||
+                    property.city?.toLowerCase().includes(q) ||
+                    property.firstSpecificPlace?.toLowerCase().includes(q) ||
+                    property.secondSpecificPlace?.toLowerCase().includes(q) ||
+                    property.type?.toLowerCase().includes(q);
+
                 if (!matches) return false;
             }
 
@@ -118,10 +111,10 @@ export const HomePage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#F3F7F4] text-slate-800 pb-24 max-w-md mx-auto relative shadow-2xl  overflow-hidden border border-slate-200/60 font-sans">
-
+        <div className="min-h-screen bg-[#F3F7F4] text-slate-800 pb-24 max-w-md mx-auto relative shadow-2xl overflow-hidden border border-slate-200/60 font-sans">
             <AgentAppBar />
-            {/* 2. Search Input & Filter Button */}
+
+            {/* Search Input & Filter Button */}
             <section className="px-5 my-3">
                 <div className="flex items-center gap-2">
                     <div className="relative flex-1">
@@ -145,14 +138,13 @@ export const HomePage: React.FC = () => {
                         )}
                     </div>
 
-                    {/* Filter Button with Dynamic Active Badge */}
                     <button
                         type="button"
                         onClick={() => setIsFilterOpen(true)}
                         aria-label="Filter Options"
                         className={`relative w-11 h-11 border rounded-2xl flex items-center justify-center transition-all shadow-sm shrink-0 active:scale-95 ${isFilterActive
-                            ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                            : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
+                                ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                                : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
                             }`}
                     >
                         <SlidersHorizontal className="w-5 h-5" />
@@ -172,7 +164,7 @@ export const HomePage: React.FC = () => {
                 onApplyFilters={(filters) => setAppliedFilters(filters)}
             />
 
-            {/* 3. Category Filter Pills */}
+            {/* Category Filter Pills */}
             <section className="px-5 my-4">
                 <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
                     {CATEGORIES.map((cat) => {
@@ -183,8 +175,8 @@ export const HomePage: React.FC = () => {
                                 type="button"
                                 onClick={() => setSelectedCategory(cat)}
                                 className={`px-5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 ${isActive
-                                    ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
-                                    : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
+                                        ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
+                                        : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
                                     }`}
                             >
                                 {cat}
@@ -233,13 +225,13 @@ export const HomePage: React.FC = () => {
                 </section>
             )}
 
-            {/* 4. Filtered Listings Section */}
+            {/* Filtered Listings Section */}
             <section className="px-5 my-5 space-y-4">
                 <div className="flex items-center justify-between">
                     <div className="flex items-baseline gap-2">
                         <h2 className="text-base font-bold text-slate-900">Properties</h2>
                         <span className="text-xs font-semibold text-slate-500">
-                            ({filteredProperties.length} {filteredProperties.length === 1 ? 'found' : 'found'})
+                            ({filteredProperties.length} found)
                         </span>
                     </div>
                     {(isFilterActive || searchQuery || selectedCategory !== 'All') && (

@@ -44,256 +44,285 @@ export const AGENT = {
 };
 
 export const PROPERTIES: Property[] = [
+
   {
-    id: '1',
-    title: 'Modern Glass Villa with Infinity Pool',
-    price: 2450000,
-    address: '128 Skyline Dr',
-    city: 'Beverly Hills',
-    neighborhood: 'The Flats',
+    id: "1",
+    title: "Modern 3 Bedroom Apartment in Bole",
+    price: 18500000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Bole",
+    secondSpecificPlace: "Atlas",
+    meterSquare: "145 m²",
+    balconies: 2,
+    kitchen: 1,
+    beds: 3,
+    baths: 2,
+
+    type: "Apartment",
+    description:
+      "A spacious and modern three-bedroom apartment located in the heart of Bole. The property offers comfortable living spaces, natural lighting, and convenient access to restaurants, shopping centers, and major roads.",
+    features: [
+      "Fully Furnished",
+      "Modern Interior",
+      "City View",
+      "High Floor"
+    ],
+    amenities: [
+      "24/7 Security",
+      "Elevator",
+      "Parking",
+      "Backup Generator",
+      "Water Tank"
+    ],
+    images: [
+      "/images/properties/property-1-1.jpg",
+      "/images/properties/property-1-2.jpg",
+      "/images/properties/property-1-3.jpg"
+    ],
+    badge: "Hot Deal",
+    listingType: "buy"
+  },
+  {
+    id: "2",
+    title: "Luxury Villa with Private Garden",
+    price: 45000000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "CMC",
+    secondSpecificPlace: "Safari",
+    meterSquare: "320 m²",
+    balconies: 3,
+    kitchen: 2,
     beds: 5,
     baths: 4,
-    sqft: 4200,
-    lotSize: '0.4 acres',
-    type: 'Villa',
-    yearBuilt: 2021,
-    hoaFee: 250,
-    lat: 34.0737,
-    lng: -118.4004,
+
+    type: "Villa",
     description:
-      'Architectural masterpiece featuring floor-to-ceiling glass walls, an infinity pool overlooking the city, and a fully automated smart-home system. The open-concept living space flows seamlessly to an outdoor entertaining area with a fire pit and built-in BBQ.',
+      "A luxurious five-bedroom villa designed for comfortable family living. The property includes spacious rooms, a private garden, multiple balconies, and secure parking.",
     features: [
-      'Floor-to-ceiling windows',
-      'Infinity pool',
-      'Smart home automation',
-      'Chef\'s kitchen with Wolf appliances',
-      'Walk-in wine cellar',
-      '3-car garage',
+      "Private Garden",
+      "Maid Room",
+      "Fireplace",
+      "Large Living Room"
     ],
-    amenities: ['Pool', 'Garage', 'Smart Home', 'Air Conditioning', 'Fireplace'],
+    amenities: [
+      "Private Parking",
+      "Security",
+      "Water Tank",
+      "Backup Generator"
+    ],
     images: [
-      'https://images.unsplash.com/photo-1613490493576-88f271f8d2a9?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600585154340-be6161a8a83d?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600598545523-7c6c7c8a8a8a?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop',
+      "/images/properties/property-2-1.jpg",
+      "/images/properties/property-2-2.jpg"
     ],
-    virtualTourUrl: 'https://my.matterport.com/show/?m=demo1',
-    badge: 'Exclusive',
-    listingType: 'buy',
-    nearby: [
-      { name: 'Rodeo Drive', type: 'shopping', distance: '1.2 mi' },
-      { name: 'Beverly Hills HS', type: 'school', distance: '0.8 mi' },
-      { name: 'Greystone Park', type: 'park', distance: '0.5 mi' },
-    ],
+    badge: "Exclusive",
+    listingType: "buy"
   },
   {
-    id: '2',
-    title: 'Downtown Penthouse with Rooftop Terrace',
-    price: 1850000,
-    rentPrice: 8500,
-    address: '500 Figueroa St, PH 4',
-    city: 'Los Angeles',
-    neighborhood: 'Downtown',
-    beds: 3,
-    baths: 3,
-    sqft: 2800,
-    type: 'Penthouse',
-    yearBuilt: 2019,
-    hoaFee: 1200,
-    lat: 34.0537,
-    lng: -118.2534,
-    description:
-      'Stunning top-floor penthouse with panoramic city views, private rooftop terrace, and double-height ceilings. The residence features Italian marble floors, a custom Boffi kitchen, and a primary suite with a spa-like bath.',
-    features: [
-      'Private rooftop terrace',
-      'Panoramic city views',
-      'Double-height ceilings',
-      'Concierge service',
-      'Two reserved parking spots',
-      'Residents\' gym & spa',
-    ],
-    amenities: ['Balcony', 'Gym', 'Concierge', 'Parking', 'Air Conditioning'],
-    images: [
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1502672260266-1c1ef2d9a3f3?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1560448204-e02f11c3d4d4?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1493809842364-78817add768a?q=80&w=1200&auto=format&fit=crop',
-    ],
-    virtualTourUrl: 'https://my.matterport.com/show/?m=demo2',
-    badge: 'Hot Deal',
-    listingType: 'buy',
-    nearby: [
-      { name: 'Crypto.com Arena', type: 'transit', distance: '0.4 mi' },
-      { name: 'Grand Park', type: 'park', distance: '0.3 mi' },
-      { name: 'FIDM College', type: 'school', distance: '1.1 mi' },
-    ],
-  },
-  {
-    id: '3',
-    title: 'Charming Craftsman in Silver Lake',
-    price: 1280000,
-    address: '2810 Hyperion Ave',
-    city: 'Los Angeles',
-    neighborhood: 'Silver Lake',
-    beds: 4,
-    baths: 3,
-    sqft: 2400,
-    lotSize: '0.18 acres',
-    type: 'Single Family',
-    yearBuilt: 1924,
-    hoaFee: 0,
-    lat: 34.0871,
-    lng: -118.2681,
-    description:
-      'Beautifully restored 1920s Craftsman with original built-ins, hardwood floors, and a lush drought-tolerant garden. The gourmet kitchen opens to a deck perfect for morning coffee. Walk to Silver Lake Reservoir and the best cafes in the city.',
-    features: [
-      'Original Craftsman details',
-      'Hardwood floors',
-      'Drought-tolerant garden',
-      'Gourmet kitchen',
-      'Walk to Silver Lake Reservoir',
-      'Detached studio office',
-    ],
-    amenities: ['Garage', 'Garden', 'Fireplace', 'Pet Friendly', 'Air Conditioning'],
-    images: [
-      'https://images.unsplash.com/photo-1568605114967-8130f3a46994?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1580587774752-6c8c8a8a8a8a?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600566753190-17c8f3c8f8a3?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop',
-    ],
-    badge: 'Just Listed',
-    listingType: 'buy',
-    nearby: [
-      { name: 'Silver Lake Reservoir', type: 'park', distance: '0.3 mi' },
-      { name: 'Ivanhoe Elementary', type: 'school', distance: '0.6 mi' },
-      { name: 'Sunset Junction', type: 'shopping', distance: '0.5 mi' },
-    ],
-  },
-  {
-    id: '4',
-    title: 'Oceanfront Contemporary in Malibu',
-    price: 5750000,
-    rentPrice: 22000,
-    address: '27042 Pacific Coast Hwy',
-    city: 'Malibu',
-    neighborhood: 'Broad Beach',
-    beds: 6,
-    baths: 7,
-    sqft: 6500,
-    lotSize: '0.6 acres',
-    type: 'Estate',
-    yearBuilt: 2020,
-    hoaFee: 0,
-    lat: 34.0342,
-    lng: -118.5786,
-    description:
-      'Direct beachfront contemporary with walls of glass opening to a sprawling deck, private beach access, and unobstructed ocean views. The home features a screening room, wine room, and a primary suite with a private ocean-facing terrace.',
-    features: [
-      'Private beach access',
-      'Unobstructed ocean views',
-      'Screening room',
-      'Wine room',
-      'Infinity-edge spa',
-      'Guest house',
-    ],
-    amenities: ['Pool', 'Beach Access', 'Smart Home', 'Air Conditioning', 'Fireplace'],
-    images: [
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600573472556-e636c2acda88?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600121848594-d8c8c8a8a8a3?q=80&w=1200&auto=format&fit=crop',
-    ],
-    virtualTourUrl: 'https://my.matterport.com/show/?m=demo4',
-    badge: 'Exclusive',
-    listingType: 'buy',
-    nearby: [
-      { name: 'Zuma Beach', type: 'park', distance: '1.5 mi' },
-      { name: 'Malibu High School', type: 'school', distance: '2.1 mi' },
-      { name: 'Cross Creek Plaza', type: 'shopping', distance: '3.0 mi' },
-    ],
-  },
-  {
-    id: '5',
-    title: 'Sleek Mid-Rise Condo in Arts District',
-    price: 720000,
-    rentPrice: 3800,
-    address: '920 E 3rd St, Unit 512',
-    city: 'Los Angeles',
-    neighborhood: 'Arts District',
+    id: "3",
+    title: "Fully Furnished 2 Bedroom Apartment",
+    price: 85000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Kazanchis",
+    secondSpecificPlace: "Near UNECA",
+    meterSquare: "110 m²",
+    balconies: 1,
+    kitchen: 1,
     beds: 2,
     baths: 2,
-    sqft: 1450,
-    type: 'Condo',
-    yearBuilt: 2022,
-    hoaFee: 580,
-    lat: 34.0413,
-    lng: -118.2330,
+
+    type: "Apartment",
     description:
-      'Brand new condo in the heart of the Arts District with exposed concrete, designer finishes, and a large balcony with skyline views. Building amenities include a rooftop pool, fitness center, and co-working lounge.',
+      "A fully furnished two-bedroom apartment available for rent in Kazanchis. Ideal for professionals or small families looking for a central location.",
     features: [
-      'Rooftop pool & lounge',
-      'Exposed concrete ceilings',
-      'Designer finishes',
-      'Large balcony',
-      'EV charging',
-      'Bike storage',
+      "Fully Furnished",
+      "Equipped Kitchen",
+      "High-Speed Internet",
+      "Modern Furniture"
     ],
-    amenities: ['Balcony', 'Pool', 'Gym', 'Pet Friendly', 'Parking'],
+    amenities: [
+      "Elevator",
+      "24/7 Security",
+      "Parking",
+      "Backup Generator"
+    ],
     images: [
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1502672260266-1c1ef2d9a3f3?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1560448204-e02f11c3d4d4?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1493809842364-78817add768a?q=80&w=1200&auto=format&fit=crop',
+      "/images/properties/property-3-1.jpg",
+      "/images/properties/property-3-2.jpg"
     ],
-    badge: 'Just Listed',
-    listingType: 'buy',
-    nearby: [
-      { name: 'Arts District Station', type: 'transit', distance: '0.2 mi' },
-      { name: 'Urth Caffé', type: 'shopping', distance: '0.1 mi' },
-      { name: 'Santa Fe Ave Lofts', type: 'park', distance: '0.4 mi' },
-    ],
+    badge: "Just Listed",
+    listingType: "rent"
   },
   {
-    id: '6',
-    title: 'Luxury Loft in Hollywood Hills',
-    price: 990000,
-    rentPrice: 5200,
-    address: '3350 Cahuenga Blvd',
-    city: 'Los Angeles',
-    neighborhood: 'Hollywood Hills',
-    beds: 3,
-    baths: 2,
-    sqft: 2100,
-    type: 'Loft',
-    yearBuilt: 2018,
-    hoaFee: 450,
-    lat: 34.1308,
-    lng: -118.3519,
+    id: "4",
+    title: "Prime Commercial Office Space",
+    price: 180000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Bole",
+    secondSpecificPlace: "Edna Mall Area",
+    meterSquare: "250 m²",
+    balconies: 1,
+    kitchen: 1,
+    beds: 0,
+    baths: 3,
+
+    type: "Commercial",
     description:
-      'Dramatic loft with soaring ceilings, polished concrete floors, and walls of glass framing city and canyon views. The chef\'s kitchen features stainless appliances and a large island. Private rooftop deck perfect for entertaining.',
+      "A spacious commercial office located in one of Addis Ababa's busiest business districts. Suitable for technology companies, agencies, financial institutions, or corporate offices.",
     features: [
-      'Soaring 20ft ceilings',
-      'Polished concrete floors',
-      'Walls of glass',
-      'Private rooftop deck',
-      'Chef\'s kitchen',
-      '2 reserved parking',
+      "Open Workspace",
+      "Meeting Rooms",
+      "Reception Area",
+      "High-Speed Internet Ready"
     ],
-    amenities: ['Balcony', 'Garage', 'Air Conditioning', 'Fireplace', 'Smart Home'],
+    amenities: [
+      "Elevator",
+      "24/7 Security",
+      "Parking",
+      "Backup Generator",
+      "Reception Service"
+    ],
     images: [
-      'https://images.unsplash.com/photo-1600566753086-00f8c8c8a8a8a?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600585154340-be6161a8a83d?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600598545523-7c6c7c8a8a8a?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop',
+      "/images/properties/property-4-1.jpg",
+      "/images/properties/property-4-2.jpg"
     ],
-    badge: 'Hot Deal',
-    listingType: 'buy',
-    nearby: [
-      { name: 'Griffith Observatory', type: 'park', distance: '2.0 mi' },
-      { name: 'Hollywood Bowl', type: 'transit', distance: '1.2 mi' },
-      { name: 'Sunset Plaza', type: 'shopping', distance: '0.8 mi' },
-    ],
+    badge: null,
+    listingType: "rent"
   },
+  {
+    id: "5",
+    title: "Newly Built 2 Bedroom Apartment",
+    price: 12000000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Jemo",
+    secondSpecificPlace: "Jemo Condominium Area",
+    meterSquare: "98 m²",
+    balconies: 1,
+    kitchen: 1,
+    beds: 2,
+    baths: 2,
+
+    type: "Apartment",
+    description:
+      "A newly built two-bedroom apartment offering a practical layout and modern finishes. Located in a growing residential area with easy access to shops and transportation.",
+    features: [
+      "New Construction",
+      "Modern Kitchen",
+      "Natural Light"
+    ],
+    amenities: [
+      "Parking",
+      "Security",
+      "Water Tank"
+    ],
+    images: [
+      "/images/properties/property-5-1.jpg",
+      "/images/properties/property-5-2.jpg"
+    ],
+    badge: "Just Listed",
+    listingType: "buy"
+  },
+  {
+    id: "6",
+    title: "Premium 4 Bedroom Family Villa",
+    price: 250000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Old Airport",
+    secondSpecificPlace: "Summit Area",
+    meterSquare: "280 m²",
+    balconies: 2,
+    kitchen: 2,
+    beds: 4,
+    baths: 4,
+
+    type: "Villa",
+    description:
+      "A premium family villa with generous living spaces, four bedrooms, multiple bathrooms, and a private outdoor area. Perfect for families seeking privacy and comfort.",
+    features: [
+      "Private Compound",
+      "Garden",
+      "Maid Room",
+      "Storage Room"
+    ],
+    amenities: [
+      "Private Parking",
+      "24/7 Security",
+      "Backup Generator",
+      "Water Tank"
+    ],
+    images: [
+      "/images/properties/property-6-1.jpg",
+      "/images/properties/property-6-2.jpg"
+    ],
+    badge: "Exclusive",
+    listingType: "rent"
+  },
+  {
+    id: "7",
+    title: "Residential Land for Sale",
+    price: 22000000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Ayat",
+    secondSpecificPlace: "Meri Area",
+    meterSquare: "500 m²",
+    balconies: 0,
+    kitchen: 0,
+    beds: 0,
+    baths: 0,
+
+    type: "Land",
+    description:
+      "A well-located residential plot suitable for building a private villa or residential development. The area is peaceful and has good road access.",
+    features: [
+      "Road Access",
+      "Residential Area",
+      "Ready for Development"
+    ],
+    amenities: [
+      "Water Access",
+      "Electricity Access",
+      "Road Access"
+    ],
+    images: [
+      "/images/properties/property-7-1.jpg",
+      "/images/properties/property-7-2.jpg"
+    ],
+    badge: null,
+    listingType: "buy"
+  },
+  {
+    id: "8",
+    title: "Modern Studio Apartment in Bole",
+    price: 45000,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Bole",
+    secondSpecificPlace: "Japan Market",
+    meterSquare: "55 m²",
+    balconies: 1,
+    kitchen: 1,
+    beds: 1,
+    baths: 1,
+
+    type: "Apartment",
+    description:
+      "A modern and affordable studio apartment in a convenient Bole location. Ideal for a single professional or student looking for easy access to the city.",
+    features: [
+      "Fully Furnished",
+      "Modern Design",
+      "Compact Layout"
+    ],
+    amenities: [
+      "Security",
+      "Elevator",
+      "Backup Generator",
+      "Water Tank"
+    ],
+    images: [
+      "/images/properties/property-8-1.jpg",
+      "/images/properties/property-8-2.jpg"
+    ],
+    badge: "Hot Deal",
+    listingType: "rent"
+  }
 ];
 
 export function getProperty(id: string): Property | undefined {
