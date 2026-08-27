@@ -2,14 +2,15 @@
 
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { Home, Building2, Heart, Award } from 'lucide-react';
+import { Home, Compass, Heart, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/store/useAppStore';
 import { useTelegram } from '@/hooks/useTelegram';
 import { cn } from '@/lib/utils';
 
 const TABS = [
-  { id: 'explore', label: 'Explore', icon: Home, href: '/home' },
+  { id: 'listings', label: 'Listings', icon: Home, href: '/home' },
+  { id: 'discovery', label: 'Discover', icon: Compass, href: '/discovery' },
   { id: 'saved', label: 'Saved', icon: Heart, href: '/saved' },
   { id: 'about', label: 'About', icon: Award, href: '/about' },
 ];
@@ -23,7 +24,7 @@ export default function BottomNav() {
   useEffect(() => {
     if (!webApp) return;
     const onBack = () => router.push('/home');
-    if (pathname !== '/') {
+    if (pathname !== '/' && pathname !== '/home') {
       webApp.BackButton.show();
       webApp.BackButton.onClick(onBack);
     } else {
@@ -44,7 +45,7 @@ export default function BottomNav() {
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto flex max-w-md items-center justify-around px-2 py-2">
         {TABS.map((tab) => {
-          const active = pathname === tab.href;
+          const active = pathname === tab.href || (tab.href === '/home' && pathname === '/');
           const Icon = tab.icon;
           return (
             <button

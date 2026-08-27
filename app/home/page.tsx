@@ -7,11 +7,11 @@ import {
     X,
     FilterX,
 } from 'lucide-react';
-import NavBar from '@/components/nav/navbar';
 import FeaturedPropertyCard from '@/components/cards/homepage';
 import { PROPERTIES } from '@/lib/data';
 import FilterModal, { FilterState, DEFAULT_FILTERS } from '@/components/filters/FilterModal';
 import AgentAppBar from '@/components/cards/advisorcard';
+import BottomNav from '@/components/layout/BottomNav';
 
 const CATEGORIES = ['All', 'Apartment', 'House', 'Villa', 'Duplex', 'Penthouse'];
 
@@ -143,8 +143,8 @@ export const HomePage: React.FC = () => {
                         onClick={() => setIsFilterOpen(true)}
                         aria-label="Filter Options"
                         className={`relative w-11 h-11 border rounded-2xl flex items-center justify-center transition-all shadow-sm shrink-0 active:scale-95 ${isFilterActive
-                                ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                                : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
+                            ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                            : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
                             }`}
                     >
                         <SlidersHorizontal className="w-5 h-5" />
@@ -175,8 +175,8 @@ export const HomePage: React.FC = () => {
                                 type="button"
                                 onClick={() => setSelectedCategory(cat)}
                                 className={`px-5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 ${isActive
-                                        ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
-                                        : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
+                                    ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
+                                    : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
                                     }`}
                             >
                                 {cat}
@@ -268,7 +268,7 @@ export const HomePage: React.FC = () => {
                 )}
             </section>
 
-            <NavBar />
+            <BottomNav />
         </div>
     );
 };

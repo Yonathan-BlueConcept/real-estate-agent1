@@ -150,7 +150,7 @@ export const PROPERTIES: Property[] = [
       "/images/properties/property-3-2.jpg"
     ],
     badge: "Just Listed",
-    listingType: "rent"
+    listingType: "buy"
   },
   {
     id: "4",
@@ -186,7 +186,7 @@ export const PROPERTIES: Property[] = [
       "/images/properties/property-4-2.jpg"
     ],
     badge: null,
-    listingType: "rent"
+    listingType: "buy"
   },
   {
     id: "5",
@@ -254,7 +254,7 @@ export const PROPERTIES: Property[] = [
       "/images/properties/property-6-2.jpg"
     ],
     badge: "Exclusive",
-    listingType: "rent"
+    listingType: "buy"
   },
   {
     id: "7",
@@ -321,7 +321,7 @@ export const PROPERTIES: Property[] = [
       "/images/properties/property-8-2.jpg"
     ],
     badge: "Hot Deal",
-    listingType: "rent"
+    listingType: "buy"
   }
 ];
 

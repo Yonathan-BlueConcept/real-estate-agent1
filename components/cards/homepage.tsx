@@ -68,13 +68,6 @@ export default function FeaturedPropertyCard({ property }: { property: Property 
                     <Heart className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
                 </button>
 
-                {/* Dynamic Property Badges (Top Left) */}
-                <div className="absolute top-3 left-3 flex flex-col gap-1.5 items-start z-10">
-
-                    <span className="bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold capitalize px-2.5 py-1 rounded-full border border-white/10">
-                        For {property.listingType}
-                    </span>
-                </div>
 
                 {/* Price Badge (Bottom Left) */}
                 <div className="absolute bottom-3 left-3 bg-[#042F2C]/90 backdrop-blur-md text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-500/20">

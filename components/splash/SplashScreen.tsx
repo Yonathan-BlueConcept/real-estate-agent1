@@ -84,7 +84,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
             >
               <Building2 className="w-5 h-5 text-emerald-400" />
               <span className="text-sm font-extrabold tracking-wider uppercase text-emerald-100">
-                Apex Estates
+                TEMER Properties
               </span>
             </motion.div>
 

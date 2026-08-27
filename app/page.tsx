@@ -34,7 +34,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
     if (onFinish) {
       onFinish();
     }
-    router.push('/home');
+    router.push('/discovery');
   };
 
   return (
