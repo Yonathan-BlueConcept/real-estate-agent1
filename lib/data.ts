@@ -1,38 +1,38 @@
 import { Property } from './types';
 
 export const AGENT = {
-  name: 'Sophia Laurent',
-  title: 'Luxury Real Estate Advisor',
-  username: 'sophia_laurent',
-  phone: '+13105550100',
+  name: 'Realtor Bisrat',
+  title: 'Professional Realestate sales consultant',
+  username: '@bii_yu',
+  phone: '+251998878106',
   avatar:
-      'https://images.unsplash.com/photo-1573496359142-b8d87774a8a2?q=80&w=400&auto=format&fit=crop',
+    'https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/biya%20profile%20pic.jpg',
   bio: 'With over a decade of experience in luxury residential markets, I help families and investors find homes that match their lifestyle and goals. My mission is simple: turn the stress of property hunting into an experience you will actually enjoy.',
   metrics: [
-    { label: '$15M+ Sold', icon: 'dollar' },
-    { label: '100+ Happy Families', icon: 'home' },
-    { label: '10+ Years Experience', icon: 'award' },
+    { label: 'Sold Multiple Properties', icon: 'dollar' },
+    { label: 'Happy Families', icon: 'home' },
+    { label: 'Years of Experience', icon: 'award' },
     { label: '4.9 Rating', icon: 'star' },
   ],
   testimonials: [
-    {
-      name: 'James & Maria C.',
-      text: 'Sophia found us our dream home in two weeks. Her negotiation saved us $40k.',
-      avatar:
-        'https://images.unsplash.com/photo-1507003211169-0a65dd1ce1f1?q=80&w=200&auto=format&fit=crop',
-    },
-    {
-      name: 'David L.',
-      text: 'Best real estate experience we have ever had. Professional, responsive, and genuinely caring.',
-      avatar:
-        'https://images.unsplash.com/photo-1500648767791-00d996f8c8e2?q=80&w=200&auto=format&fit=crop',
-    },
-    {
-      name: 'Priya & Anand S.',
-      text: 'She understood exactly what we wanted and delivered. Highly recommend.',
-      avatar:
-        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop',
-    },
+    // {
+    //   name: 'James & Maria C.',
+    //   text: 'Sophia found us our dream home in two weeks. Her negotiation saved us $40k.',
+    //   avatar:
+    //     'https://images.unsplash.com/photo-1507003211169-0a65dd1ce1f1?q=80&w=200&auto=format&fit=crop',
+    // },
+    // {
+    //   name: 'David L.',
+    //   text: 'Best real estate experience we have ever had. Professional, responsive, and genuinely caring.',
+    //   avatar:
+    //     'https://images.unsplash.com/photo-1500648767791-00d996f8c8e2?q=80&w=200&auto=format&fit=crop',
+    // },
+    // {
+    //   name: 'Priya & Anand S.',
+    //   text: 'She understood exactly what we wanted and delivered. Highly recommend.',
+    //   avatar:
+    //     'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop',
+    // },
   ],
 };
 

@@ -80,23 +80,23 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
           {/* Top Header: Brand Tag & Skip Action */}
           <div className="relative z-10 p-6 flex items-center justify-between">
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.4 }}
+              transition={{ delay: 0.1, duration: 0.4 }}
               className="flex items-center gap-1.5"
             >
               <Building2 className="w-5 h-5 text-emerald-400" />
               <span className="text-sm font-extrabold tracking-wider uppercase text-emerald-100">
-                Apex Estates
+                TEMER PROPERTIES
               </span>
             </motion.div>
 
             <motion.button
               type="button"
               onClick={handleDismiss}
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.4 }}
+              transition={{ delay: 0.2, duration: 0.4 }}
               className="text-xs font-semibold text-emerald-200/80 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-md border border-white/10 transition-all flex items-center gap-1 active:scale-95"
             >
               <span>Skip</span>
@@ -104,13 +104,28 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
             </motion.button>
           </div>
 
+          {/* STEP 1: Temer Logo Entrance */}
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0, y: 10 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="relative w-40 h-40 overflow-hidden shadow-2xl mx-auto my-2"
+          >
+            <img
+              src="https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/temer_properties_logo-removebg-preview.png"
+              alt="temer real estate logo"
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
+
           {/* Main Hero Content: Agent Showcase */}
           <div className="relative z-10 px-6 flex flex-col items-center text-center my-auto">
-            {/* Agent Photo Portrait with Animated Rings */}
+
+            {/* STEP 2: Agent Avatar Portrait */}
             <motion.div
-              initial={{ scale: 0.6, opacity: 0 }}
+              initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 18, delay: 0.3 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 18, delay: 0.7 }}
               className="relative mb-6"
             >
               {/* Outer pulsing ring */}
@@ -128,7 +143,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
               />
 
               {/* Agent Image */}
-              <div className="relative w-28 h-28 rounded-full overflow-hidden border-4 border-emerald-400/60 shadow-2xl">
+              <div className="relative w-44 h-44 rounded-full overflow-hidden border-4 border-emerald-400/60 shadow-2xl">
                 <img
                   src={AGENT.avatar}
                   alt={AGENT.name}
@@ -140,49 +155,47 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                transition={{ type: 'spring', stiffness: 400, delay: 0.6 }}
+                transition={{ type: 'spring', stiffness: 400, delay: 1.0 }}
                 className="absolute bottom-0 right-0 bg-emerald-500 text-white p-1.5 rounded-full border-2 border-[#042F2C] shadow-lg"
               >
                 <ShieldCheck className="w-4 h-4" />
               </motion.div>
             </motion.div>
 
-            {/* Badge Pill */}
+            {/* STEP 3: Details & Copy Elements */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.4 }}
+              transition={{ delay: 1.1, duration: 0.4 }}
               className="inline-flex items-center gap-1.5 bg-emerald-800/60 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/20 uppercase tracking-wider mb-3 backdrop-blur-md"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               <span>Premier Real Estate Advisor</span>
             </motion.div>
 
-            {/* Agent Name */}
             <motion.h1
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.4 }}
+              transition={{ delay: 1.25, duration: 0.4 }}
               className="text-2xl font-black text-white tracking-tight leading-tight mb-1"
             >
               {AGENT.name}
             </motion.h1>
 
-            {/* Subtitle */}
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65, duration: 0.4 }}
+              transition={{ delay: 1.35, duration: 0.4 }}
               className="text-xs text-emerald-200/90 max-w-xs font-medium leading-relaxed mb-6"
             >
               Guiding you to your luxury dream home with unmatched market expertise.
             </motion.p>
 
-            {/* Metric Highlights Pill Cards */}
+            {/* STEP 4: Metric Cards */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.75, duration: 0.4 }}
+              transition={{ delay: 1.5, duration: 0.4 }}
               className="grid grid-cols-3 gap-2 w-full max-w-xs"
             >
               <div className="bg-white/10 backdrop-blur-md p-2.5 rounded-2xl border border-white/10 text-center">
@@ -205,8 +218,13 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
             </motion.div>
           </div>
 
-          {/* Bottom Progress Loading Indicator Bar */}
-          <div className="relative z-10 p-6 space-y-2">
+          {/* STEP 5: Loading Bar */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.6, duration: 0.3 }}
+            className="relative z-10 p-6 space-y-2"
+          >
             <div className="w-full h-1.5 bg-emerald-950/80 rounded-full overflow-hidden border border-emerald-800/40">
               <motion.div
                 initial={{ width: '0%' }}
@@ -218,7 +236,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
             <p className="text-[10px] text-center text-emerald-300/70 font-semibold uppercase tracking-widest">
               Loading Properties...
             </p>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
