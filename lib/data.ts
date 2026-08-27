@@ -7,12 +7,19 @@ export const AGENT = {
   phone: '+251998878106',
   avatar:
     'https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/biya%20profile%20pic.jpg',
-  bio: 'With over a decade of experience in luxury residential markets, I help families and investors find homes that match their lifestyle and goals. My mission is simple: turn the stress of property hunting into an experience you will actually enjoy.',
+  secondAvatar: "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/second%20profile%20pic.jpg",
+  bio: "As a dedicated real estate professional at Temer Real Estate, I help clients find properties that match their lifestyle, needs, and investment goals. Whether you're looking to buy, sell, rent, or invest, I provide reliable guidance and personalized support throughout the process.My focus is simple: understand what you need and help you find the right property with confidence.",
   metrics: [
     { label: 'Sold Multiple Properties', icon: 'dollar' },
     { label: 'Happy Families', icon: 'home' },
     { label: 'Years of Experience', icon: 'award' },
     { label: '4.9 Rating', icon: 'star' },
+  ],
+  specialties: [
+    "Residential Sales",
+    "Property Rental",
+    "Real Estate Consultancy",
+    "Property Investment"
   ],
   testimonials: [
     // {

@@ -6,7 +6,7 @@ import AppShell from '@/components/layout/AppShell';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Relator Bisrat| Temer Properties',
+  title: 'Relator Bisrat | TEMER Properties',
   description: 'Find your dream home with Bisrat, Advisor at TEMER Properties.',
 };
 
