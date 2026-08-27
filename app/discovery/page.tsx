@@ -20,7 +20,7 @@ const LIFE_STAGES: { id: LifeStage; label: string; desc: string; icon: typeof Us
     { id: 'wfh', label: 'Remote / WFH', desc: 'Dedicated deep work setup', icon: Briefcase },
 ];
 
-const PROPERTY_TYPES = ['Apartment', 'Villa', 'Condo', 'Penthouse', 'Townhouse'];
+const PROPERTY_TYPES = ['Apartment', 'Shops'];
 
 const NON_NEGOTIABLES: { id: NonNegotiable; label: string }[] = [
     { id: 'balcony', label: 'Private Balcony / Outdoor Space' },
@@ -253,8 +253,8 @@ export default function FullPageLifestyleSearch() {
                                         </div>
                                         <input
                                             type="range"
-                                            min="100000"
-                                            max="5000000"
+                                            min="2700000"
+                                            max="25000000"
                                             step="50000"
                                             value={searchState.maxPrice}
                                             onChange={(e) =>
@@ -263,9 +263,9 @@ export default function FullPageLifestyleSearch() {
                                             className="w-full accent-emerald-400 cursor-pointer"
                                         />
                                         <div className="flex justify-between text-[10px] text-emerald-300/60 mt-1 font-semibold">
-                                            <span>$100k</span>
-                                            <span>$2.5M</span>
-                                            <span>$5.0M+</span>
+                                            <span>2.7M</span>
+                                            <span>$11.0M</span>
+                                            <span>$25.0M+</span>
                                         </div>
                                     </div>
                                 </div>

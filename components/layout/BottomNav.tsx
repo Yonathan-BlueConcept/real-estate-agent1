@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 const TABS = [
   { id: 'listings', label: 'Listings', icon: Home, href: '/home' },
-  { id: 'discovery', label: 'Discover', icon: Compass, href: '/discovery' },
+  // { id: 'discovery', label: 'Discover', icon: Compass, href: '/discovery' },
   { id: 'saved', label: 'Saved', icon: Heart, href: '/saved' },
   { id: 'about', label: 'About', icon: Award, href: '/about' },
 ];
