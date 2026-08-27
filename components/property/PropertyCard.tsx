@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Property } from '@/lib/types';
-import { Badge } from '@/components/ui/badge';
 import FavoriteButton from './FavoriteButton';
 
 const BADGE_STYLES: Record<string, string> = {
@@ -33,7 +32,15 @@ export default function PropertyCard({
     setImgIdx((i) => (i + dir + property.images.length) % property.images.length);
   };
 
-  const price = property.listingType === 'rent' ? property.rentPrice ?? 0 : property.price;
+  const price = property.price;
+
+  const locationText = [
+    property.firstSpecificPlace,
+    property.secondSpecificPlace,
+    property.city,
+  ]
+    .filter(Boolean)
+    .join(', ');
 
   return (
     <div
@@ -52,20 +59,21 @@ export default function PropertyCard({
         }
       >
         <img
-          src={property.images[imgIdx]}
+          src={property.images[imgIdx] || '/placeholder.jpg'}
           alt={property.title}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        <div className="absolute inset-x-0 bottom-0 flex justify-center gap-1 pb-2">
-          {property.images.map((_, i) => (
-            <span
-              key={i}
-              className={`h-1.5 rounded-full transition-all ${
-                i === imgIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/50'
-              }`}
-            />
-          ))}
-        </div>
+        {property.images.length > 1 && (
+          <div className="absolute inset-x-0 bottom-0 flex justify-center gap-1 pb-2">
+            {property.images.map((_, i) => (
+              <span
+                key={i}
+                className={`h-1.5 rounded-full transition-all ${i === imgIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/50'
+                  }`}
+              />
+            ))}
+          </div>
+        )}
         {property.images.length > 1 && (
           <>
             <button
@@ -82,11 +90,10 @@ export default function PropertyCard({
             </button>
           </>
         )}
-        {property.badge && (
+        {property.badge && BADGE_STYLES[property.badge] && (
           <span
-            className={`absolute left-2 top-2 rounded-full px-2.5 py-1 text-[10px] font-bold ${
-              BADGE_STYLES[property.badge]
-            }`}
+            className={`absolute left-2 top-2 rounded-full px-2.5 py-1 text-[10px] font-bold ${BADGE_STYLES[property.badge]
+              }`}
           >
             {property.badge}
           </span>
@@ -96,7 +103,13 @@ export default function PropertyCard({
           className="absolute right-2 top-2"
         />
       </div>
-      <div className={layout === 'grid' ? 'p-3' : 'flex flex-1 flex-col justify-between p-3'}>
+      <div
+        className={
+          layout === 'grid'
+            ? 'p-3'
+            : 'flex flex-1 flex-col justify-between p-3'
+        }
+      >
         <div>
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-lg font-bold text-foreground">
@@ -108,7 +121,7 @@ export default function PropertyCard({
             {property.title}
           </p>
           <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
-            {property.address}, {property.city}
+            {locationText}
           </p>
         </div>
         <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
@@ -116,7 +129,7 @@ export default function PropertyCard({
           <span className="h-1 w-1 rounded-full bg-muted-foreground/40" />
           <span>{property.baths} ba</span>
           <span className="h-1 w-1 rounded-full bg-muted-foreground/40" />
-          <span>{property.sqft.toLocaleString()} ft²</span>
+          <span>{property.meterSquare.toLocaleString()} mt²</span>
         </div>
       </div>
     </div>

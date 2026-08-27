@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Calendar, Video, MapPin, Clock, User, Phone } from 'lucide-react';
+import { Check, Calendar, Video, MapPin, Clock, User, Phone, ArrowLeft } from 'lucide-react';
 import Sheet from '@/components/ui/sheet-custom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -77,14 +77,28 @@ export default function BookingModal({
     setStep((s) => s + 1);
   };
 
+  const handleBack = () => {
+    haptic('light');
+    setStep((s) => Math.max(0, s - 1));
+  };
+
   const handleSubmit = () => {
     hapticSuccess();
-    setStep(3); // Fixed step index from 4 -> 3
+    setStep(3);
   };
 
   return (
     <Sheet open={open} onClose={handleClose} title="Schedule a Viewing">
       <div className="relative overflow-hidden">
+        {step > 0 && step < 3 && (
+          <button
+            onClick={handleBack}
+            className="mb-3 flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" /> Back
+          </button>
+        )}
+
         <AnimatePresence mode="wait" initial={false}>
           {/* Step 0: Tour Type */}
           {step === 0 && (
@@ -103,7 +117,10 @@ export default function BookingModal({
               {property && (
                 <div className="rounded-xl border bg-muted/30 p-3">
                   <p className="text-sm font-medium">{property.title}</p>
-                  <p className="text-xs text-muted-foreground">{property.address}</p>
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                    <MapPin className="h-3 w-3 shrink-0" />
+                    {property.firstSpecificPlace}, {property.secondSpecificPlace}, {property.city}
+                  </p>
                 </div>
               )}
               <div className="space-y-3">
@@ -180,7 +197,7 @@ export default function BookingModal({
                 <p className="mb-3 flex items-center gap-2 text-sm font-medium">
                   <Calendar className="h-4 w-4" /> Select a Date
                 </p>
-                <div className="flex gap-2 overflow-x-auto pb-2">
+                <div className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   {days.map((d) => (
                     <button
                       key={d.date}
@@ -304,7 +321,11 @@ export default function BookingModal({
                     at {time}
                   </p>
                 )}
-                {property && <p>{property.title}</p>}
+                {property && (
+                  <p className="mt-1 font-medium text-foreground">
+                    {property.title} ({property.firstSpecificPlace}, {property.city})
+                  </p>
+                )}
               </div>
               <Button
                 disabled={!name}
@@ -336,7 +357,7 @@ export default function BookingModal({
               </motion.div>
               <h3 className="text-xl font-bold">Booking Confirmed!</h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                {AGENT.name.split(' ')[0]} will meet you for a{' '}
+                {AGENT.name.split(' ')[0]} will meet you for an{' '}
                 {tourType === 'in-person' ? 'in-person tour' : 'video walkthrough'}{' '}
                 {date &&
                   `on ${new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
