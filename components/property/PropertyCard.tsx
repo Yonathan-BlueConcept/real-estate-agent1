@@ -125,11 +125,11 @@ export default function PropertyCard({
           </p>
         </div>
         <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
-          <span>{property.beds} bd</span>
+          <span>{property.beds} bed room</span>
           <span className="h-1 w-1 rounded-full bg-muted-foreground/40" />
-          <span>{property.baths} ba</span>
+          <span>{property.baths} bath room</span>
           <span className="h-1 w-1 rounded-full bg-muted-foreground/40" />
-          <span>{property.meterSquare.toLocaleString()} mt²</span>
+          <span>{property.meterSquare.toLocaleString()}</span>
         </div>
       </div>
     </div>

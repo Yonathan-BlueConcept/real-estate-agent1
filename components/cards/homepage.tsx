@@ -70,11 +70,7 @@ export default function FeaturedPropertyCard({ property }: { property: Property 
 
                 {/* Dynamic Property Badges (Top Left) */}
                 <div className="absolute top-3 left-3 flex flex-col gap-1.5 items-start z-10">
-                    {property.badge && (
-                        <span className="bg-amber-500/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
-                            {property.badge}
-                        </span>
-                    )}
+
                     <span className="bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold capitalize px-2.5 py-1 rounded-full border border-white/10">
                         For {property.listingType}
                     </span>
@@ -83,7 +79,6 @@ export default function FeaturedPropertyCard({ property }: { property: Property 
                 {/* Price Badge (Bottom Left) */}
                 <div className="absolute bottom-3 left-3 bg-[#042F2C]/90 backdrop-blur-md text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-500/20">
                     ${property.price.toLocaleString()}
-                    {property.listingType === 'rent' && <span className="text-[10px] text-emerald-200/80"> / mo</span>}
                 </div>
             </div>
 
