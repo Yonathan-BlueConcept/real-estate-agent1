@@ -14,7 +14,7 @@ export default function SavedPage() {
   const saved = PROPERTIES.filter((p) => favorites.includes(p.id));
 
   return (
-    <div className="min-h-screen pt-6">
+    <div className="min-h-screen">
       <AgentAppBar />
       <div className="px-5 py-5">
         <h1 className="text-2xl font-bold">Saved</h1>
@@ -33,7 +33,7 @@ export default function SavedPage() {
             Tap the heart icon on any listing to save it here.
           </p>
           <button
-            onClick={() => router.push('/listings')}
+            onClick={() => router.push('/home')}
             className="mt-4 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground"
           >
             Browse Listings

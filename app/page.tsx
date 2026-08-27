@@ -13,7 +13,7 @@ export interface SplashScreenProps {
 
 export const SplashScreen: React.FC<SplashScreenProps> = ({
   onFinish,
-  durationMs = 2800,
+  durationMs = 3000,
 }) => {
   const [isVisible, setIsVisible] = useState(true);
   const router = useRouter();
@@ -135,7 +135,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
                   opacity: [0.3, 0.7, 0.3],
                 }}
                 transition={{
-                  duration: 2.5,
+                  duration: 3.0,
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}

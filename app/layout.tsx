@@ -6,8 +6,8 @@ import AppShell from '@/components/layout/AppShell';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Sophia Laurent | Luxury Real Estate',
-  description: 'Find your dream home with Sophia Laurent, Luxury Real Estate Advisor.',
+  title: 'Relator Bisrat| Temer Properties',
+  description: 'Find your dream home with Bisrat, Advisor at TEMER Properties.',
 };
 
 export const viewport: Viewport = {
