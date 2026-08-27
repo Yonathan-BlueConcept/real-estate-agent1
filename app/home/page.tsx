@@ -18,7 +18,7 @@ const CATEGORIES = ['All', 'Apartment', 'Shop'];
 
 function parseMinRooms(roomStr?: string): number {
     if (!roomStr || roomStr === 'Any') return 0;
-    return parseInt(roomStr.replace('+', ''), 10) || 0;
+    return parseInt(roomStr, 10) || 0;
 }
 
 export const HomePage: React.FC = () => {
@@ -28,10 +28,10 @@ export const HomePage: React.FC = () => {
     const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
     const [appliedFilters, setAppliedFilters] = useState<FilterState>(DEFAULT_FILTERS);
 
-    // Compute active modal filter state correctly matching FilterState
+    // Check active state
     const isFilterActive = useMemo(() => {
         return (
-            appliedFilters.maxPrice < DEFAULT_FILTERS.maxPrice ||
+            appliedFilters.maxPrice !== DEFAULT_FILTERS.maxPrice ||
             appliedFilters.propertyType !== 'All' ||
             appliedFilters.beds !== 'Any' ||
             appliedFilters.baths !== 'Any' ||
@@ -39,10 +39,10 @@ export const HomePage: React.FC = () => {
         );
     }, [appliedFilters]);
 
-    // Filter listings based on Search Input, Category Pills, and Modal Filters
+    // Filtering properties logic
     const filteredProperties = useMemo(() => {
         return PROPERTIES.filter((property) => {
-            // 1. Text Search Filter
+            // 1. Text Search
             if (searchQuery.trim()) {
                 const q = searchQuery.toLowerCase();
                 const matches =
@@ -55,27 +55,23 @@ export const HomePage: React.FC = () => {
                 if (!matches) return false;
             }
 
-            // 2. Home Page Category Pill Filter
+            // 2. Pill Category Filter
             if (selectedCategory && selectedCategory !== 'All') {
                 const catLower = selectedCategory.toLowerCase();
                 const typeLower = property.type?.toLowerCase() || '';
-                const matchesCategory = typeLower.includes(catLower);
-
-                if (!matchesCategory) return false;
+                if (!typeLower.includes(catLower)) return false;
             }
 
-            // 3. Modal Max Price Filter (ETB)
-            if (appliedFilters.maxPrice && property.price > appliedFilters.maxPrice) {
+            // 3. Price Filter Logic
+            if (appliedFilters.maxPrice !== Number.MAX_SAFE_INTEGER && property.price > appliedFilters.maxPrice) {
                 return false;
             }
 
-            // 4. Modal Property Type Filter
+            // 4. Property Type Filter
             if (appliedFilters.propertyType && appliedFilters.propertyType !== 'All') {
                 const modalTypeLower = appliedFilters.propertyType.toLowerCase();
                 const propTypeLower = property.type?.toLowerCase() || '';
-                const matchesModalType = propTypeLower.includes(modalTypeLower);
-
-                if (!matchesModalType) return false;
+                if (!propTypeLower.includes(modalTypeLower)) return false;
             }
 
             // 5. Beds & Baths Filter
@@ -155,7 +151,7 @@ export const HomePage: React.FC = () => {
                 </div>
             </section>
 
-            {/* Filter Bottom Sheet Modal */}
+            {/* Filter Modal */}
             <FilterModal
                 isOpen={isFilterOpen}
                 onClose={() => setIsFilterOpen(false)}
@@ -186,7 +182,7 @@ export const HomePage: React.FC = () => {
                 </div>
             </section>
 
-            {/* Active Filter Badges Bar */}
+            {/* Active Filter Badges */}
             {(isFilterActive || searchQuery) && (
                 <section className="px-5 mb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
                     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">Filters:</span>
@@ -197,7 +193,7 @@ export const HomePage: React.FC = () => {
                         </span>
                     )}
 
-                    {appliedFilters.maxPrice < DEFAULT_FILTERS.maxPrice && (
+                    {appliedFilters.maxPrice !== Number.MAX_SAFE_INTEGER && (
                         <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
                             Under {(appliedFilters.maxPrice / 1000000).toFixed(0)}M ETB
                         </span>
@@ -231,7 +227,7 @@ export const HomePage: React.FC = () => {
                 </section>
             )}
 
-            {/* Filtered Listings Section */}
+            {/* Property List Section */}
             <section className="px-5 my-5 space-y-4">
                 <div className="flex items-center justify-between">
                     <div className="flex items-baseline gap-2">

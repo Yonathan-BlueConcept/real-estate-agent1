@@ -33,7 +33,8 @@ export interface FilterModalProps {
 }
 
 export const PROPERTY_TYPES = ['All', 'Apartment', 'Shop'] as const;
-export const ROOM_OPTIONS = ['Any', '1+', '2+', '3+', '4+'] as const;
+// Clean room options without '+'
+export const ROOM_OPTIONS = ['Any', '1', '2', '3', '4'] as const;
 
 export const AMENITIES_LIST = [
   { id: 'parking', label: 'Parking', icon: Car },
@@ -44,17 +45,18 @@ export const AMENITIES_LIST = [
   { id: 'air_conditioning', label: 'Air Conditioning', icon: Wind },
 ] as const;
 
+// Explicit, distinct price thresholds
 export const PRICE_PRESETS = [
-  { label: 'All Prices', value: 100000000 },
-  { label: 'Under 5M ETB', value: 5000000 },
-  { label: 'Under 10M ETB', value: 10000000 },
-  { label: 'Under 25M ETB', value: 25000000 },
-  { label: 'Under 50M ETB', value: 50000000 },
-  { label: '50M+ ETB', value: 100000000 },
+  { label: 'All Prices', value: Number.MAX_SAFE_INTEGER, min: 0 },
+  { label: 'Under 5M ETB', value: 5000000, min: 0 },
+  { label: 'Under 10M ETB', value: 10000000, min: 0 },
+  { label: 'Under 25M ETB', value: 25000000, min: 0 },
+  { label: 'Under 50M ETB', value: 50000000, min: 0 },
+  { label: '50M+ ETB', value: Number.MAX_SAFE_INTEGER, min: 50000000 },
 ];
 
 export const DEFAULT_FILTERS: FilterState = {
-  maxPrice: 100000000,
+  maxPrice: Number.MAX_SAFE_INTEGER,
   propertyType: 'All',
   beds: 'Any',
   baths: 'Any',
@@ -65,7 +67,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
   isOpen,
   onClose,
   onApplyFilters,
-  totalResultsCount = 14,
+  totalResultsCount = 0,
   initialFilters,
   resultsPath = '/home',
 }) => {
@@ -75,6 +77,8 @@ export const FilterModal: React.FC<FilterModalProps> = ({
     ...DEFAULT_FILTERS,
     ...initialFilters,
   });
+
+  const [selectedMinPrice, setSelectedMinPrice] = useState<number>(0);
 
   useEffect(() => {
     if (isOpen && initialFilters) {
@@ -108,6 +112,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
 
   const handleReset = () => {
     setFilters(DEFAULT_FILTERS);
+    setSelectedMinPrice(0);
   };
 
   const toggleAmenity = (id: string) => {
@@ -150,7 +155,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
           <div className="w-12 h-1.5 bg-slate-300/80 rounded-full" />
         </div>
 
-        {/* Modal Header */}
+        {/* Header */}
         <header className="px-5 py-3 bg-[#F3F7F4] flex items-center justify-between border-b border-slate-200/60 sticky top-0 z-10">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="w-4 h-4 text-[#042F2C]" />
@@ -187,12 +192,17 @@ export const FilterModal: React.FC<FilterModalProps> = ({
             <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block">Price Range (ETB)</span>
             <div className="grid grid-cols-2 gap-2">
               {PRICE_PRESETS.map((preset) => {
-                const isActive = filters.maxPrice === preset.value;
+                const isActive =
+                  filters.maxPrice === preset.value && selectedMinPrice === preset.min;
+
                 return (
                   <button
-                    key={preset.value}
+                    key={preset.label}
                     type="button"
-                    onClick={() => setFilters({ ...filters, maxPrice: preset.value })}
+                    onClick={() => {
+                      setFilters({ ...filters, maxPrice: preset.value });
+                      setSelectedMinPrice(preset.min);
+                    }}
                     className={`py-2.5 px-3 rounded-xl text-xs font-bold border text-center transition-all active:scale-95 ${isActive
                         ? 'bg-[#042F2C] text-white border-[#042F2C] shadow-xs'
                         : 'bg-[#F3F7F4] text-slate-700 border-slate-200/80 hover:bg-slate-100'
@@ -205,7 +215,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
             </div>
           </section>
 
-          {/* Property Type (All, Apartment, Shop) */}
+          {/* Property Type */}
           <section className="space-y-2.5">
             <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block">Property Type</span>
             <div className="grid grid-cols-3 gap-2">
@@ -228,7 +238,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
             </div>
           </section>
 
-          {/* Bedrooms & Bathrooms */}
+          {/* Bedrooms & Bathrooms (Cleaned to Any, 1, 2, 3, 4) */}
           <section className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
             <div>
               <div className="flex items-center justify-between mb-2">
@@ -326,7 +336,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
 
         </div>
 
-        {/* Sticky Bottom Actions */}
+        {/* Footer */}
         <footer className="p-4 bg-white border-t border-slate-200/80 sticky bottom-0 z-20 flex items-center gap-3">
           <button
             type="button"
