@@ -138,25 +138,6 @@ export default function PropertyDetail({
           </span>
         </div>
 
-        {/* Key Specifications Grid */}
-        {/* <div className="mt-4 grid grid-cols-5 gap-1.5">
-          {[
-            { icon: Bed, label: `${property.bedrooms}`, sub: 'Beds' },
-            { icon: Bath, label: `${property.bathrooms}`, sub: 'Baths' },
-            { icon: Maximize, label: property.meterSquare, sub: 'm²' },
-            // { icon: Columns, label: `${property.balconies}`, sub: 'Balcony' },
-            // { icon: UtensilsCrossed, label: `${property.kitchens}`, sub: 'Kitchen' },
-          ].map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <div key={i} className="flex flex-col items-center rounded-xl border bg-card p-2 text-center">
-                <Icon className="h-4 w-4 text-primary" />
-                <span className="mt-1 text-xs font-bold">{s.label}</span>
-                <span className="text-[10px] text-muted-foreground">{s.sub}</span>
-              </div>
-            );
-          })}
-        </div> */}
         <PropertyStats property={property} />
 
         {/* Structural Metadata */}
