@@ -1,3 +1,8 @@
+
+export default function DiscoveryPage() {
+    return <div>Discovery Page</div>;
+}
+
 // 'use client';
 
 // import { useState, useMemo } from 'react';
