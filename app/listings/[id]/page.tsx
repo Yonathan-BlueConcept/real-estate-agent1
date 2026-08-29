@@ -4,16 +4,13 @@ import { useState, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Bed,
-  Bath,
-  Maximize,
+
   MapPin,
   Check,
   MessageCircle,
   CalendarCheck,
   ChevronLeft,
-  Columns,
-  UtensilsCrossed,
+
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';

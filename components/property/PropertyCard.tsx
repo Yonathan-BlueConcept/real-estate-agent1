@@ -11,9 +11,8 @@ const BADGE_STYLES: Record<string, string> = {
 };
 
 export function formatPrice(p: number, listingType?: string) {
-  if (listingType === 'rent') return `$${p.toLocaleString()}/mo`;
-  if (p >= 1000000) return `$${(p / 1000000).toFixed(p % 1000000 === 0 ? 0 : 2)}M`;
-  return `$${(p / 1000).toFixed(0)}k`;
+  if (listingType === 'rent') return `ETB ${p.toLocaleString()}/mo`;
+  return `ETB ${p.toLocaleString()}`;
 }
 
 export default function PropertyCard({

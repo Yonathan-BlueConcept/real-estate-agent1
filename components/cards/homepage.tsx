@@ -7,7 +7,6 @@ import {
     BedDouble,
     Bath,
     Maximize,
-    Star,
     Wallet,
     Tag,
     ChevronRight,
@@ -57,7 +56,7 @@ export const FeaturedPropertyCard: React.FC<FeaturedPropertyCardProps> = ({ prop
         : null;
 
     return (
-        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden">
+        <div onClick={handleCardClick} className="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden">
             {/* Image Area */}
             <div className="relative h-44 bg-gradient-to-br from-slate-100 to-slate-200">
                 {property.images && property.images.length > 0 ? (
@@ -82,9 +81,11 @@ export const FeaturedPropertyCard: React.FC<FeaturedPropertyCardProps> = ({ prop
 
                     {/* Floor Badge */}
                     {property.floor && (
-                        <span className="bg-white/90 backdrop-blur-sm text-slate-800 text-[10px] font-bold px-2.5 py-1 rounded-full border border-slate-200/60 flex items-center gap-1">
-                            <Star className="w-3 h-3" />
-                            {property.floor}
+                        <span className="bg-white/90 backdrop-blur-sm text-slate-800 text-[10px] font-bold px-2.5 py-1 rounded-full border border-slate-200/60 inline-flex items-baseline gap-1 leading-none">
+                            <span>{property.floor}</span>
+                            <span className="text-[9px] font-medium text-slate-500 uppercase tracking-tight">
+                                Floor
+                            </span>
                         </span>
                     )}
 
