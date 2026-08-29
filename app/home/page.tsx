@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
     Search,
     SlidersHorizontal,
@@ -9,6 +9,7 @@ import {
     Wallet,
     Landmark,
     FilterX,
+    Loader2
 } from 'lucide-react';
 import FeaturedPropertyCard from '@/components/cards/homepage';
 import { PROPERTIES } from '@/lib/data';
@@ -19,6 +20,7 @@ import FilterModal from '@/components/modals/FilterModal';
 
 // Static Data Options
 const CATEGORIES = ['All', 'Apartment', 'Shop', 'Office'];
+const BATCH_SIZE = 5;
 
 function parseRoomCount(roomStr?: string): number {
     if (!roomStr || roomStr === 'Any') return 0;
@@ -36,6 +38,10 @@ export const HomePage: React.FC = () => {
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+
+    // Pagination State
+    const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
+    const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
     // Check if any filter is active
     const isFilterActive = useMemo(() => {
@@ -108,18 +114,22 @@ export const HomePage: React.FC = () => {
             }
 
             // 5. Bedrooms & Bathrooms
-            const reqBeds = parseRoomCount(filters.beds);
-            if (reqBeds > 0 && property.bedrooms !== reqBeds) return false;
+            if (filters.beds !== 'Any') {
+                const reqBeds = parseRoomCount(filters.beds);
+                if (reqBeds > 0 && property.bedrooms !== reqBeds) return false;
+            }
 
-            const reqBaths = parseRoomCount(filters.baths);
-            if (reqBaths > 0 && property.bathrooms !== reqBaths) return false;
+            if (filters.baths !== 'Any') {
+                const reqBaths = parseRoomCount(filters.baths);
+                if (reqBaths > 0 && property.bathrooms !== reqBaths) return false;
+            }
 
             // 6. Floor filter
             if (filters.floor !== 'Any' && property.floor !== filters.floor) return false;
 
             // 7. Payment plan filter
             if (filters.paymentPlan !== 'Any') {
-                const hasPlan = property.paymentPlans.some(
+                const hasPlan = property.paymentPlans?.some(
                     (p) => p.code === filters.paymentPlan
                 );
                 if (!hasPlan) return false;
@@ -165,6 +175,43 @@ export const HomePage: React.FC = () => {
             return true;
         });
     }, [searchQuery, selectedCategory, filters]);
+
+    // Reset visible item count back to 5 whenever search or filters change
+    useEffect(() => {
+        setVisibleCount(BATCH_SIZE);
+    }, [searchQuery, selectedCategory, filters]);
+
+    // Slice properties for rendering based on visible count
+    const visibleProperties = useMemo(() => {
+        return filteredProperties.slice(0, visibleCount);
+    }, [filteredProperties, visibleCount]);
+
+    const hasMore = visibleCount < filteredProperties.length;
+
+    // Intersection Observer to trigger loading more items when bottom sentinel enters viewport
+    useEffect(() => {
+        if (!hasMore) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    setVisibleCount((prev) => prev + BATCH_SIZE);
+                }
+            },
+            { threshold: 0.1, rootMargin: '100px' }
+        );
+
+        const currentTarget = loadMoreRef.current;
+        if (currentTarget) {
+            observer.observe(currentTarget);
+        }
+
+        return () => {
+            if (currentTarget) {
+                observer.unobserve(currentTarget);
+            }
+        };
+    }, [hasMore]);
 
     const handleResetAllFilters = () => {
         setSearchQuery('');
@@ -327,10 +374,22 @@ export const HomePage: React.FC = () => {
                     </div>
                 </div>
 
-                {filteredProperties.length > 0 ? (
-                    filteredProperties.map((property) => (
-                        <FeaturedPropertyCard key={property.id} property={property} />
-                    ))
+                {visibleProperties.length > 0 ? (
+                    <>
+                        {visibleProperties.map((property) => (
+                            <FeaturedPropertyCard key={property.id} property={property} />
+                        ))}
+
+                        {/* Infinite Scroll Trigger Target */}
+                        {hasMore && (
+                            <div
+                                ref={loadMoreRef}
+                                className="flex items-center justify-center py-6 text-emerald-800"
+                            >
+                                <Loader2 className="w-6 h-6 animate-spin" />
+                            </div>
+                        )}
+                    </>
                 ) : (
                     <div className="bg-white rounded-3xl p-8 border border-slate-200/80 text-center space-y-3">
                         <div className="w-12 h-12 rounded-2xl bg-[#EBF3ED] text-[#042F2C] flex items-center justify-center mx-auto">
