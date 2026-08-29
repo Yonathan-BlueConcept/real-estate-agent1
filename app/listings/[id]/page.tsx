@@ -23,6 +23,7 @@ import { useTelegram } from '@/hooks/useTelegram';
 import { getProperty, AGENT } from '@/lib/data';
 import { formatPrice } from '@/components/property/PropertyCard';
 import AgentAppBar from '@/components/cards/advisorcard';
+import PropertyStats from '../components/propertyStats';
 
 export default function PropertyDetail({
   params,
@@ -56,7 +57,7 @@ export default function PropertyDetail({
       property.price,
       property.listingType
     )}). Could you share more details?`;
-    window.open(`https://t.me/${AGENT.username}?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://t.me/${AGENT.name}?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   return (
@@ -138,13 +139,13 @@ export default function PropertyDetail({
         </div>
 
         {/* Key Specifications Grid */}
-        <div className="mt-4 grid grid-cols-5 gap-1.5">
+        {/* <div className="mt-4 grid grid-cols-5 gap-1.5">
           {[
-            { icon: Bed, label: `${property.beds}`, sub: 'Beds' },
-            { icon: Bath, label: `${property.baths}`, sub: 'Baths' },
+            { icon: Bed, label: `${property.bedrooms}`, sub: 'Beds' },
+            { icon: Bath, label: `${property.bathrooms}`, sub: 'Baths' },
             { icon: Maximize, label: property.meterSquare, sub: 'm²' },
-            { icon: Columns, label: `${property.balconies}`, sub: 'Balcony' },
-            { icon: UtensilsCrossed, label: `${property.kitchen}`, sub: 'Kitchen' },
+            // { icon: Columns, label: `${property.balconies}`, sub: 'Balcony' },
+            // { icon: UtensilsCrossed, label: `${property.kitchens}`, sub: 'Kitchen' },
           ].map((s, i) => {
             const Icon = s.icon;
             return (
@@ -155,7 +156,8 @@ export default function PropertyDetail({
               </div>
             );
           })}
-        </div>
+        </div> */}
+        <PropertyStats property={property} />
 
         {/* Structural Metadata */}
         <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border bg-card p-4 text-sm">

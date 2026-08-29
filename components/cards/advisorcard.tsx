@@ -1,7 +1,52 @@
 "use client"
 import { Phone, ShieldCheck } from 'lucide-react';
-import { AGENT } from '@/lib/data';
+
 import { useRouter } from 'next/navigation';
+export const AGENT = {
+    name: 'Realtor Bisrat',
+    title: 'Professional Realestate sales consultant',
+    username: '@bii_yu',
+    phone: '+251998878106',
+    avatar:
+        'https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/biya%20profile%20pic.jpg',
+    secondAvatar: "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/second%20profile%20pic.jpg",
+    bio: "As a dedicated real estate professional at Temer Real Estate, I help clients find properties that match their lifestyle, needs, and investment goals. Whether you're looking to buy, sell, rent, or invest, I provide reliable guidance and personalized support throughout the process.My focus is simple: understand what you need and help you find the right property with confidence.",
+    metrics: [
+        { label: 'Sold Multiple Properties', icon: 'dollar' },
+        { label: 'Happy Families', icon: 'home' },
+        { label: 'Years of Experience', icon: 'award' },
+        { label: '4.9 Rating', icon: 'star' },
+    ],
+    specialties: [
+        "Residential Sales",
+        "Property Rental",
+        "Real Estate Consultancy",
+        "Property Investment"
+    ],
+    testimonials: [
+        // {
+        //   name: 'James & Maria C.',
+        //   text: 'Sophia found us our dream home in two weeks. Her negotiation saved us $40k.',
+        //   avatar:
+        //     'https://images.unsplash.com/photo-1507003211169-0a65dd1ce1f1?q=80&w=200&auto=format&fit=crop',
+        // },
+        // {
+        //   name: 'David L.',
+        //   text: 'Best real estate experience we have ever had. Professional, responsive, and genuinely caring.',
+        //   avatar:
+        //     'https://images.unsplash.com/photo-1500648767791-00d996f8c8e2?q=80&w=200&auto=format&fit=crop',
+        // },
+        // {
+        //   name: 'Priya & Anand S.',
+        //   text: 'She understood exactly what we wanted and delivered. Highly recommend.',
+        //   avatar:
+        //     'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop',
+        // },
+    ],
+};
+
+
+
 
 export default function AgentAppBar() {
     const router = useRouter();

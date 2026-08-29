@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck, Star, Sparkles, Building2, ArrowRight } from 'lucide-react';
 import { AGENT } from '@/lib/data';
+// import { AGENT } from '@/lib/data';
+
 
 export interface SplashScreenProps {
   onFinish?: () => void;
