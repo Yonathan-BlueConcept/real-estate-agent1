@@ -1,4 +1,4 @@
-export type PropertyType = 'apartment' | 'shop' | 'office';
+export type PropertyType = 'apartment' | 'shop' | 'office' | "Delivered";
 export type ListingType = 'buy';
 
 export interface PaymentPlan {

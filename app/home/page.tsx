@@ -253,8 +253,8 @@ export const HomePage: React.FC = () => {
                         onClick={() => setIsModalOpen(true)}
                         aria-label="Open Filters"
                         className={`relative px-3.5 h-11 border rounded-2xl flex items-center gap-1.5 text-xs font-bold transition-all shadow-xs shrink-0 active:scale-95 cursor-pointer ${isFilterActive
-                                ? 'bg-[#042F2C] text-white border-[#042F2C]'
-                                : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
+                            ? 'bg-[#042F2C] text-white border-[#042F2C]'
+                            : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50'
                             }`}
                     >
                         <SlidersHorizontal className="w-4 h-4" />
@@ -279,11 +279,11 @@ export const HomePage: React.FC = () => {
                                 type="button"
                                 onClick={() => setSelectedCategory(cat)}
                                 className={`px-5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 cursor-pointer ${isActive
-                                        ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
-                                        : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
+                                    ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
+                                    : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
                                     }`}
                             >
-                                {cat}
+                                {cat === "Delivered" ? "Delivered | ያስረከብናቸው" : cat}
                             </button>
                         );
                     })}
