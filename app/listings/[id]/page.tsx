@@ -21,6 +21,7 @@ import { getProperty, AGENT } from '@/lib/data';
 import { formatPrice } from '@/components/property/PropertyCard';
 import AgentAppBar from '@/components/cards/advisorcard';
 import PropertyStats from '../components/propertyStats';
+import { showPrices } from '@/lib/app_status';
 
 export default function PropertyDetail({
   params,
@@ -130,9 +131,11 @@ export default function PropertyDetail({
               {property.firstSpecificPlace}, {property.secondSpecificPlace}, {property.city}
             </p>
           </div>
-          <span className="text-2xl font-bold text-primary">
-            {formatPrice(property.price, property.listingType)}
-          </span>
+          {
+            showPrices &&
+            <span className="text-2xl font-bold text-primary">
+              {formatPrice(property.price, property.listingType)}
+            </span>}
         </div>
 
         <PropertyStats property={property} />

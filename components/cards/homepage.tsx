@@ -14,6 +14,8 @@ import {
     Landmark,
 } from 'lucide-react';
 import { Property } from '@/lib/types';
+import { showPrices } from '../../lib/app_status';
+
 
 interface FeaturedPropertyCardProps {
     property: Property;
@@ -152,51 +154,54 @@ export const FeaturedPropertyCard: React.FC<FeaturedPropertyCardProps> = ({ prop
                 </div>
 
                 {/* Price Section */}
-                <div className="bg-[#F3F7F4] rounded-2xl p-3 space-y-2">
-                    <div className="flex items-baseline gap-2 flex-wrap">
-                        <span className="text-lg font-extrabold text-[#042F2C]">
-                            {formatPriceFull(property.price)} <span className="text-xs font-semibold">ETB</span>
-                        </span>
-
-                        {/* Range indicator */}
-                        {hasRange && (
-                            <span className="text-xs font-semibold text-slate-500">
-                                – {formatPriceFull(property.priceMax!)} ETB
+                {
+                    showPrices && <div className="bg-[#F3F7F4] rounded-2xl p-3 space-y-2">
+                        <div className="flex items-baseline gap-2 flex-wrap">
+                            <span className="text-lg font-extrabold text-[#042F2C]">
+                                {formatPriceFull(property.price)} <span className="text-xs font-semibold">ETB</span>
                             </span>
+
+                            {/* Range indicator */}
+                            {hasRange && (
+                                <span className="text-xs font-semibold text-slate-500">
+                                    – {formatPriceFull(property.priceMax!)} ETB
+                                </span>
+                            )}
+
+                            {/* Original price with strikethrough */}
+                            {hasDiscount && (
+                                <span className="text-xs font-medium text-slate-400 line-through">
+                                    {formatPriceFull(property.originalPrice!)} ETB
+                                </span>
+                            )}
+                        </div>
+
+                        {/* Advance Payment */}
+                        {property.advancePayment !== undefined && property.advancePayment > 0 && (
+                            <div className="flex items-center gap-1.5 text-emerald-800">
+                                <Wallet className="w-3.5 h-3.5" />
+                                <span className="text-[11px] font-bold">
+                                    Advance: {formatPriceFull(property.advancePayment)} ETB
+                                </span>
+                            </div>
                         )}
 
-                        {/* Original price with strikethrough */}
-                        {hasDiscount && (
-                            <span className="text-xs font-medium text-slate-400 line-through">
-                                {formatPriceFull(property.originalPrice!)} ETB
-                            </span>
+                        {/* Discount Tiers */}
+                        {property.discountTiers.length > 0 && (
+                            <div className="flex flex-wrap gap-1">
+                                {property.discountTiers.map((tier) => (
+                                    <span
+                                        key={tier.label}
+                                        className="text-[10px] font-semibold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200/60"
+                                    >
+                                        {tier.label} → {tier.discountPercent}% off
+                                    </span>
+                                ))}
+                            </div>
                         )}
                     </div>
+                }
 
-                    {/* Advance Payment */}
-                    {property.advancePayment !== undefined && property.advancePayment > 0 && (
-                        <div className="flex items-center gap-1.5 text-emerald-800">
-                            <Wallet className="w-3.5 h-3.5" />
-                            <span className="text-[11px] font-bold">
-                                Advance: {formatPriceFull(property.advancePayment)} ETB
-                            </span>
-                        </div>
-                    )}
-
-                    {/* Discount Tiers */}
-                    {property.discountTiers.length > 0 && (
-                        <div className="flex flex-wrap gap-1">
-                            {property.discountTiers.map((tier) => (
-                                <span
-                                    key={tier.label}
-                                    className="text-[10px] font-semibold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200/60"
-                                >
-                                    {tier.label} → {tier.discountPercent}% off
-                                </span>
-                            ))}
-                        </div>
-                    )}
-                </div>
 
                 {/* Payment Plans */}
                 {property.paymentPlans.length > 0 && (

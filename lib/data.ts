@@ -926,6 +926,114 @@ const awareApartments: Property[] = [
   }),
 ];
 
+export const deliveredProperties: Property[] = [
+  {
+    id: "maw-ayat",
+    projectName: "MAW",
+    title: "B+G+11 Apartment Building",
+    price: 0,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Ayat",
+    secondSpecificPlace: "MAW",
+    meterSquare: 822,
+    type: "Delivered",
+    description: "B+G+11 Apartment Building located in Ayat.",
+    features: [],
+    amenities: [],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Biya%20Delivered/Ayat%20MAW.jpg"
+    ],
+    listingType: "buy",
+    paymentPlans: [],
+    discountTiers: [],
+    deliveryStatus: "ready"
+  },
+  {
+    id: "atg-trading-atena-tera",
+    projectName: "ATG Trading",
+    title: "2B+G+5 Mixed Use Apartment",
+    price: 0,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Atena Tera",
+    secondSpecificPlace: "ATG Trading",
+    meterSquare: 603,
+    type: "Delivered",
+    description: "2B+G+5 Mixed Use Apartment located in Atena Tera.",
+    features: [],
+    amenities: [],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Biya%20Delivered/Atena%20tera%20Atg%20Trading.jpg"
+    ],
+    listingType: "buy",
+    paymentPlans: [],
+    discountTiers: [],
+    deliveryStatus: "ready"
+  },
+  {
+    id: "sahil-lebu",
+    projectName: "Sahil",
+    title: "2B+G+9 Apartment Building",
+    price: 0,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Lebu",
+    secondSpecificPlace: "Sahil",
+    meterSquare: 961,
+    type: "Delivered",
+    description: "2B+G+9 Apartment building located in Lebu.",
+    features: [],
+    amenities: [],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Biya%20Delivered/Lebu%20Sahil.jpg"
+    ],
+    listingType: "buy",
+    paymentPlans: [],
+    discountTiers: [],
+    deliveryStatus: "ready"
+  },
+  {
+    id: "mohammed-s-lafto",
+    projectName: "Mohammed.S",
+    title: "2B+G+6 Apartment",
+    price: 0,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Lafto",
+    secondSpecificPlace: "Mohammed.S",
+    meterSquare: 750,
+    type: "Delivered",
+    description: "2B+G+6 Apartment located in Lafto.",
+    features: [],
+    amenities: [],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Biya%20Delivered/Lafto%20Mohammeds.jpg"
+    ],
+    listingType: "buy",
+    paymentPlans: [],
+    discountTiers: [],
+    deliveryStatus: "ready"
+  },
+  {
+    id: "2ma-lebu",
+    projectName: "2MA",
+    title: "Apartment Building",
+    price: 0,
+    city: "Addis Ababa",
+    firstSpecificPlace: "Lebu",
+    secondSpecificPlace: "2MA",
+    meterSquare: 1080,
+    type: "Delivered",
+    description: "Apartment building located in Lebu.",
+    features: [],
+    amenities: [],
+    images: [
+      "https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Biya%20Delivered/Lebu%202MA.jpg"
+    ],
+    listingType: "buy",
+    paymentPlans: [],
+    discountTiers: [],
+    deliveryStatus: "ready"
+  }
+];
+
 // ─────────────────────────────────────────────────────────────
 // Export combined dataset
 // ─────────────────────────────────────────────────────────────
@@ -941,6 +1049,7 @@ export function getProperty(id: string): Property | undefined {
 
 
 export const PROPERTIES: Property[] = [
+  ...deliveredProperties,
   ...sarbetCityPlusShops,
   ...sarbetCityPlusApartments,
   ...bulgariyaAjwaShops,

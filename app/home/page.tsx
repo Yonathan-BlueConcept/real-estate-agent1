@@ -18,8 +18,9 @@ import BottomNav from '@/components/layout/BottomNav';
 import { FilterState, DEFAULT_FILTERS } from '@/lib/types';
 import FilterModal from '@/components/modals/FilterModal';
 
+
 // Static Data Options
-const CATEGORIES = ['All', 'Apartment', 'Shop', 'Office'];
+const CATEGORIES = ['Delivered', 'Apartment', 'Shop', 'Office', 'All'];
 const BATCH_SIZE = 5;
 
 function parseRoomCount(roomStr?: string): number {
