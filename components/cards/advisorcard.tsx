@@ -1,11 +1,11 @@
 "use client"
-import { Phone, ShieldCheck } from 'lucide-react';
+import { Phone, ShieldCheck, Send } from 'lucide-react';
 
 import { useRouter } from 'next/navigation';
 export const AGENT = {
     name: 'Realtor Bisrat',
     title: 'Professional Realestate sales consultant',
-    username: '@bii_yu',
+    username: 'https://t.me/bii_yu',
     phone: '+251998878106',
     avatar:
         'https://qtbglyvbozgynuwlflaw.supabase.co/storage/v1/object/public/Bisrat%20Temer%20Properties/biya%20profile%20pic.jpg',
@@ -89,6 +89,14 @@ export default function AgentAppBar() {
                     className="shrink-0 w-9 h-9 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#042F2C] flex items-center justify-center shadow-md hover:shadow-emerald-500/20 active:scale-90 transition-all"
                 >
                     <Phone className="w-4 h-4 fill-current text-[#042F2C]" />
+                </a>
+
+                <a
+                    href={`${AGENT.username}`}
+                    aria-label={`Call ${AGENT.name}`}
+                    className="shrink-0 w-9 h-9 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#042F2C] flex items-center justify-center shadow-md hover:shadow-emerald-500/20 active:scale-90 transition-all"
+                >
+                    <Send className="w-4 h-4 fill-current text-[#042F2C]" />
                 </a>
             </div>
         </header>
