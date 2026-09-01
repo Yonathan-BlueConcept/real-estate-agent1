@@ -10,7 +10,8 @@ import {
     Landmark,
     FilterX,
     Loader2,
-    MapPin
+    MapPin,
+    Home
 } from 'lucide-react';
 import FeaturedPropertyCard from '@/components/cards/homepage';
 import { FIRST_SPECIFIC_PLACES, PROPERTIES } from '@/lib/data';
@@ -317,7 +318,7 @@ export const HomePage: React.FC = () => {
             </section>
 
             {/* Quick Location Links */}
-            {selectedCategory === "Apartment" && (
+            {(selectedCategory === "Shop" || selectedCategory === "Office" || selectedCategory === "Apartment") && (
                 <section className="px-5 mb-3">
                     <h2 className="text-sm font-bold text-slate-700 mb-2">Quick Locations</h2>
                     <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -414,9 +415,9 @@ export const HomePage: React.FC = () => {
                     <button
                         type="button"
                         onClick={handleResetAllFilters}
-                        className="text-xs font-bold text-emerald-800 hover:text-emerald-950 underline underline-offset-2 shrink-0 ml-auto cursor-pointer"
+                        className="text-xs font-bold text-emerald-800 hover:text-emerald-950 shrink-0 ml-auto cursor-pointer"
                     >
-                        Clear All
+                        <span className='flex items-center gap-1'><Home className='w-3 h-3' />  Reset Filter  </span>
                     </button>
                 </section>
             )}
