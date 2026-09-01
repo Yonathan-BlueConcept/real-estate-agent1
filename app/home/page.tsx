@@ -38,7 +38,7 @@ function formatPriceShort(num: number): string {
 
 export const HomePage: React.FC = () => {
     const [searchQuery, setSearchQuery] = useState<string>('');
-    const [selectedCategory, setSelectedCategory] = useState<string>('All');
+    const [selectedCategory, setSelectedCategory] = useState<string>('Delivered');
     const [quickLocation, setQuickLocation] = useState<string>("");
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
