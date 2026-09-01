@@ -41,6 +41,10 @@ const sekenDiasporaDiscountTiers: Property['discountTiers'] = [
   { thresholdPercent: 65, discountPercent: 35, label: '65% payment' },
 ];
 
+const ayatGarmentDiscountTiers: Property['discountTiers'] = [
+  { thresholdPercent: 90, discountPercent: 10, label: '90% payment' },
+];
+
 
 const shopDiscountTiers: Property['discountTiers'] = [
   { thresholdPercent: 100, discountPercent: 10, label: '100% payment' },
@@ -1157,11 +1161,9 @@ export const PROPERTIES: Property[] = [
     listingType: 'buy',
     paymentPlans: [
       { code: '50/50', downPaymentPercent: 50, balancePercent: 50, description: '50% down, 50% on completion' },
-      { code: '100%', downPaymentPercent: 100, balancePercent: 0, description: '100% payment — 15% discount', discountPercent: 15 },
+      { code: '100%', downPaymentPercent: 100, balancePercent: 0, description: '100% payment — 10% discount', discountPercent: 10 },
     ],
-    discountTiers: [
-      { thresholdPercent: 100, discountPercent: 15, label: '100% payment' },
-    ],
+    discountTiers: ayatGarmentDiscountTiers,
     advancePayment: 0,
     deliveryStatus: 'under_construction',
   },
@@ -1186,11 +1188,9 @@ export const PROPERTIES: Property[] = [
     listingType: 'buy',
     paymentPlans: [
       { code: '50/50', downPaymentPercent: 50, balancePercent: 50, description: '50% down, 50% on completion' },
-      { code: '100%', downPaymentPercent: 100, balancePercent: 0, description: '100% payment — 15% discount', discountPercent: 15 },
+      { code: '100%', downPaymentPercent: 100, balancePercent: 0, description: '100% payment — 10% discount', discountPercent: 10 },
     ],
-    discountTiers: [
-      { thresholdPercent: 100, discountPercent: 15, label: '100% payment' },
-    ],
+    discountTiers: ayatGarmentDiscountTiers,
     advancePayment: 0,
     deliveryStatus: 'under_construction',
   },
