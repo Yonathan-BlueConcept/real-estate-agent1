@@ -9,10 +9,11 @@ import {
     Wallet,
     Landmark,
     FilterX,
-    Loader2
+    Loader2,
+    MapPin
 } from 'lucide-react';
 import FeaturedPropertyCard from '@/components/cards/homepage';
-import { PROPERTIES } from '@/lib/data';
+import { FIRST_SPECIFIC_PLACES, PROPERTIES } from '@/lib/data';
 import AgentAppBar from '@/components/cards/advisorcard';
 import BottomNav from '@/components/layout/BottomNav';
 import { FilterState, DEFAULT_FILTERS } from '@/lib/types';
@@ -37,6 +38,7 @@ function formatPriceShort(num: number): string {
 export const HomePage: React.FC = () => {
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
+    const [quickLocation, setQuickLocation] = useState<string>("");
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
 
@@ -56,9 +58,11 @@ export const HomePage: React.FC = () => {
             filters.floor !== 'Any' ||
             filters.paymentPlan !== 'Any' ||
             filters.maxAdvance !== DEFAULT_FILTERS.maxAdvance ||
-            filters.projectName !== ''
+            filters.projectName !== '' ||
+            quickLocation !== '' ||
+            searchQuery !== ''
         );
-    }, [filters]);
+    }, [filters, quickLocation, searchQuery]);
 
     // Count active filters for the badge
     const activeFilterCount = useMemo(() => {
@@ -72,8 +76,9 @@ export const HomePage: React.FC = () => {
         if (filters.minPrice !== 0 || filters.maxPrice !== Number.MAX_SAFE_INTEGER) count++;
         if (filters.maxAdvance !== Number.MAX_SAFE_INTEGER) count++;
         if (filters.amenities.length > 0) count++;
+        if (quickLocation) count++;
         return count;
-    }, [filters]);
+    }, [filters, quickLocation]);
 
     // Real-time Property Filtering Logic
     const filteredProperties = useMemo(() => {
@@ -100,21 +105,28 @@ export const HomePage: React.FC = () => {
                 if (!typeLower.includes(catLower)) return false;
             }
 
-            // 3. Inline Price Range — handle both fixed and range pricing
+            // 3. Quick Location Filter (filters by firstSpecificPlace)
+            if (quickLocation) {
+                const locLower = quickLocation.toLowerCase();
+                const firstPlace = property.firstSpecificPlace?.toLowerCase() || '';
+                if (!firstPlace.includes(locLower)) return false;
+            }
+
+            // 4. Inline Price Range — handle both fixed and range pricing
             const propMinPrice = property.price;
             const propMaxPrice = property.priceMax ?? property.price;
             if (propMaxPrice < filters.minPrice || propMinPrice > filters.maxPrice) {
                 return false;
             }
 
-            // 4. Inline Property Type
+            // 5. Inline Property Type
             if (filters.propertyType && filters.propertyType !== 'All') {
                 const typeLower = filters.propertyType.toLowerCase();
                 const propTypeLower = property.type?.toLowerCase() || '';
                 if (!propTypeLower.includes(typeLower)) return false;
             }
 
-            // 5. Bedrooms & Bathrooms
+            // 6. Bedrooms & Bathrooms
             if (filters.beds !== 'Any') {
                 const reqBeds = parseRoomCount(filters.beds);
                 if (reqBeds > 0 && property.bedrooms !== reqBeds) return false;
@@ -125,10 +137,10 @@ export const HomePage: React.FC = () => {
                 if (reqBaths > 0 && property.bathrooms !== reqBaths) return false;
             }
 
-            // 6. Floor filter
+            // 7. Floor filter
             if (filters.floor !== 'Any' && property.floor !== filters.floor) return false;
 
-            // 7. Payment plan filter
+            // 8. Payment plan filter
             if (filters.paymentPlan !== 'Any') {
                 const hasPlan = property.paymentPlans?.some(
                     (p) => p.code === filters.paymentPlan
@@ -136,7 +148,7 @@ export const HomePage: React.FC = () => {
                 if (!hasPlan) return false;
             }
 
-            // 8. Advance payment budget filter
+            // 9. Advance payment budget filter
             if (
                 filters.maxAdvance !== Number.MAX_SAFE_INTEGER &&
                 property.advancePayment !== undefined &&
@@ -145,7 +157,7 @@ export const HomePage: React.FC = () => {
                 return false;
             }
 
-            // 9. Project name filter
+            // 10. Project name filter
             if (filters.projectName.trim()) {
                 const q = filters.projectName.toLowerCase();
                 const matchesProject =
@@ -154,7 +166,7 @@ export const HomePage: React.FC = () => {
                 if (!matchesProject) return false;
             }
 
-            // 10. Amenities
+            // 11. Amenities
             if (filters.amenities && filters.amenities.length > 0) {
                 const propAmenitiesLower = (property.amenities || []).map((a) =>
                     a.toLowerCase().replace(/[\s_]+/g, '')
@@ -175,12 +187,12 @@ export const HomePage: React.FC = () => {
 
             return true;
         });
-    }, [searchQuery, selectedCategory, filters]);
+    }, [searchQuery, selectedCategory, quickLocation, filters]);
 
     // Reset visible item count back to 5 whenever search or filters change
     useEffect(() => {
         setVisibleCount(BATCH_SIZE);
-    }, [searchQuery, selectedCategory, filters]);
+    }, [searchQuery, selectedCategory, quickLocation, filters]);
 
     // Slice properties for rendering based on visible count
     const visibleProperties = useMemo(() => {
@@ -214,9 +226,23 @@ export const HomePage: React.FC = () => {
         };
     }, [hasMore]);
 
+    // Handle category change — clear quick location if switching away from Apartment
+    const handleCategoryChange = (cat: string) => {
+        setSelectedCategory(cat);
+        if (cat !== 'Apartment') {
+            setQuickLocation('');
+        }
+    };
+
+    // Handle quick location toggle
+    const handleQuickLocationClick = (loc: string) => {
+        setQuickLocation((prev) => (prev === loc ? '' : loc));
+    };
+
     const handleResetAllFilters = () => {
         setSearchQuery('');
         setSelectedCategory('All');
+        setQuickLocation('');
         setFilters(DEFAULT_FILTERS);
     };
 
@@ -277,7 +303,7 @@ export const HomePage: React.FC = () => {
                             <button
                                 key={cat}
                                 type="button"
-                                onClick={() => setSelectedCategory(cat)}
+                                onClick={() => handleCategoryChange(cat)}
                                 className={`px-5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 cursor-pointer ${isActive
                                     ? 'bg-[#042F2C] text-white shadow-md shadow-emerald-950/20 scale-[1.02]'
                                     : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50'
@@ -290,12 +316,43 @@ export const HomePage: React.FC = () => {
                 </div>
             </section>
 
+            {/* Quick Location Links */}
+            {selectedCategory === "Apartment" && (
+                <section className="px-5 mb-3">
+                    <h2 className="text-sm font-bold text-slate-700 mb-2">Quick Locations</h2>
+                    <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                        {FIRST_SPECIFIC_PLACES.map((loc) => {
+                            const isActive = quickLocation === loc;
+                            return (
+                                <button
+                                    key={loc}
+                                    onClick={() => handleQuickLocationClick(loc)}
+                                    className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all active:scale-95 cursor-pointer ${isActive
+                                        ? 'bg-emerald-700 text-white shadow-md'
+                                        : 'bg-white text-slate-700 border border-slate-200'
+                                        }`}
+                                >
+                                    {loc}
+                                </button>
+                            );
+                        })}
+                    </div>
+                </section>
+            )}
+
             {/* Active Filter Badges Bar */}
-            {(isFilterActive || searchQuery) && (
+            {(isFilterActive) && (
                 <section className="px-5 mb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
                     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">
                         Active:
                     </span>
+
+                    {quickLocation && (
+                        <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">
+                            <MapPin className="w-3 h-3" />
+                            {quickLocation}
+                        </span>
+                    )}
 
                     {filters.propertyType !== 'All' && (
                         <span className="inline-flex items-center gap-1 bg-[#EBF3ED] text-[#042F2C] text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-800/10 shrink-0">

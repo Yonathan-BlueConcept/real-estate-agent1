@@ -2471,6 +2471,9 @@ export function getProperty(id: string): Property | undefined {
   return PROPERTIES.find((p) => p.id === id);
 }
 
+export const FIRST_SPECIFIC_PLACES: string[] = [
+  ...new Set(PROPERTIES.map((property) => property.firstSpecificPlace))
+];
 
 // export const PROPERTIES: Property[] = [
 //   ...deliveredProperties,
