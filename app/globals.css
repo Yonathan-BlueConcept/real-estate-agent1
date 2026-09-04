@@ -104,3 +104,18 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 25s linear infinite;
+}
