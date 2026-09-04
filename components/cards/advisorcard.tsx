@@ -60,23 +60,7 @@ export default function AgentAppBar() {
             </div>
 
             {/* 2. TV-Style Non-Stop Auto-Scrolling Banner */}
-            <div className="relative flex overflow-hidden bg-emerald-950/70 border border-emerald-800/40 rounded-lg py-2 shadow-inner group">
-                {/* Visual Vignette Effect on Edges */}
-                <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-[#042F2C] to-transparent z-10 pointer-events-none" />
-                <div className="absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-[#042F2C] to-transparent z-10 pointer-events-none" />
 
-                {/* Duplicated track for seamless infinite looping */}
-                <div className="flex shrink-0 animate-ticker min-w-full items-center justify-around gap-6 group-hover:[animation-play-state:paused]">
-                    <span className="text-xs text-emerald-100 font-medium whitespace-nowrap pr-4">
-                        {tickerText}
-                    </span>
-                </div>
-                <div className="flex shrink-0 animate-ticker min-w-full items-center justify-around gap-6 group-hover:[animation-play-state:paused]" aria-hidden="true">
-                    <span className="text-xs text-emerald-100 font-medium whitespace-nowrap pr-4">
-                        {tickerText}
-                    </span>
-                </div>
-            </div>
 
             {/* 3. Action Buttons Below Text Banner */}
             <div className="flex items-center gap-2 pt-1">
@@ -86,7 +70,7 @@ export default function AgentAppBar() {
                     className="flex-1 py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#042F2C] font-semibold text-xs flex items-center justify-center gap-2 shadow-md hover:shadow-emerald-500/20 active:scale-95 transition-all"
                 >
                     <Phone className="w-3.5 h-3.5 fill-current text-[#042F2C]" />
-                    <span>Call Agent</span>
+                    <span>Call</span>
                 </a>
 
                 <a
