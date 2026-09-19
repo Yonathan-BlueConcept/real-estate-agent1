@@ -37,6 +37,7 @@ export interface Property {
 
   type: PropertyType;
   description: string;
+  addedPaymentPlanTerms?: string[];
   features: string[];
   amenities: string[];
   images: string[];

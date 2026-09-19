@@ -1,5 +1,17 @@
 import { Property } from './types';
 
+// Temporary Payment Methods
+const sarBetBulgariyaGelanPaymentTerms: string[] = [
+  "Start with a 25% down payment.",
+  "Pay the remaining balance at just 1% per month.",
+  "Payments are made based on time and construction progress.",
+  "The full payment plan is structured over 2 years.",
+  "The property will be handed over to the buyer after completing the required payments."
+]
+
+
+
+
 // ─────────────────────────────────────────────────────────────
 // Helper builders
 // ─────────────────────────────────────────────────────────────
@@ -1701,6 +1713,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Sarbet',
     secondSpecificPlace: 'City Plus',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 0,
     floor: '5th',
     type: 'shop',
@@ -1724,6 +1737,7 @@ export const PROPERTIES: Property[] = [
     firstSpecificPlace: 'Sarbet',
     secondSpecificPlace: 'City Plus',
     meterSquare: 0,
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     floor: '4th',
     type: 'shop',
     description: 'Commercial shop space on the 4th floor of City Plus building in Sarbet.',
@@ -1745,6 +1759,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Sarbet',
     secondSpecificPlace: 'City Plus',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 0,
     floor: '3rd',
     type: 'shop',
@@ -1767,6 +1782,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Sarbet',
     secondSpecificPlace: 'City Plus',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 0,
     floor: '2nd',
     type: 'shop',
@@ -1792,6 +1808,7 @@ export const PROPERTIES: Property[] = [
     meterSquare: 0,
     floor: 'Ground',
     type: 'shop',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     description: 'Commercial shop space on the ground floor of City Plus building in Sarbet. High visibility and foot traffic.',
     features: commonShopFeatures,
     amenities: allAmenities,
@@ -1811,6 +1828,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Sarbet',
     secondSpecificPlace: 'City Plus',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 0,
     floor: '1st',
     type: 'shop',
@@ -1833,6 +1851,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Sarbet',
     secondSpecificPlace: 'City Plus',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 419,
     floor: '5th',
     type: 'shop',
@@ -1859,6 +1878,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Bulgariya',
     secondSpecificPlace: 'Ajwa Pan Africa',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 0,
     floor: '5th',
     type: 'shop',
@@ -1881,6 +1901,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Bulgariya',
     secondSpecificPlace: 'Ajwa Pan Africa',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 0,
     floor: '4th',
     type: 'shop',
@@ -1903,6 +1924,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Bulgariya',
     secondSpecificPlace: 'Ajwa Pan Africa',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 0,
     floor: '3rd',
     type: 'shop',
@@ -1925,6 +1947,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Bulgariya',
     secondSpecificPlace: 'Ajwa Pan Africa',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 0,
     floor: '2nd',
     type: 'shop',
@@ -1947,6 +1970,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Bulgariya',
     secondSpecificPlace: 'Ajwa Pan Africa',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 0,
     floor: '1st',
     type: 'shop',
@@ -1969,6 +1993,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Bulgariya',
     secondSpecificPlace: 'Ajwa Pan Africa',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 0,
     floor: 'Ground',
     type: 'shop',
@@ -1991,6 +2016,7 @@ export const PROPERTIES: Property[] = [
     city: 'Addis Ababa',
     firstSpecificPlace: 'Bulgariya',
     secondSpecificPlace: 'Ajwa Pan Africa',
+    addedPaymentPlanTerms: sarBetBulgariyaGelanPaymentTerms,
     meterSquare: 646,
     floor: '5th',
     type: 'shop',

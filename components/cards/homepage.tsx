@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Property } from '@/lib/types';
 import { showPrices } from '../../lib/app_status';
+import { PaymentPlanCard } from './paymentPlanCard';
 
 
 interface FeaturedPropertyCardProps {
@@ -223,7 +224,7 @@ export const FeaturedPropertyCard: React.FC<FeaturedPropertyCardProps> = ({ prop
                         </div>
                     </div>
                 )}
-
+                {property.addedPaymentPlanTerms && <PaymentPlanCard terms={property.addedPaymentPlanTerms ?? []} />}
                 {/* CTA */}
                 <button onClick={handleCardClick} className="w-full py-2.5 bg-[#042F2C] text-white text-xs font-bold rounded-xl shadow-xs hover:bg-emerald-950 transition-all active:scale-[0.98] flex items-center justify-center gap-1 cursor-pointer">
                     View Details
